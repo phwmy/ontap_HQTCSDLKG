@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#563161">
-  <meta name="description" content="Ôn thi CSDL không gian và thực hành đồ án Huế Travel. Bài học, câu vấn đáp, thẻ gợi nhớ và trắc nghiệm có giải thích.">
+  <meta name="description" content="Ôn thi CSDL không gian và thực hành đồ án Huế Travel. Bài học, câu vấn đáp, thẻ gợi nhớ, trắc nghiệm có giải thích và tự luận chấm theo từng ý.">
   <title>Huế Atlas · Ôn thi CSDL không gian</title>
 <style>
 @font-face {
@@ -937,6 +937,141 @@ details > p, details details, details > a {
   }
 }
 
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+}
+
+.essay-setup {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  margin-top: 18px;
+}
+
+.essay-editor > label, .self-grid label {
+  font-weight: 700;
+}
+
+.essay-editor textarea {
+  min-height: 180px;
+  line-height: 1.65;
+}
+
+.essay-help {
+  margin: 8px 0 12px;
+  font-size: .875rem;
+}
+
+.essay-editor-actions {
+  justify-content: space-between;
+}
+
+.essay-result {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.essay-scoreline {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid #e2cfe7;
+  border-radius: 12px;
+  background: var(--purple);
+  color: #492755;
+}
+
+.essay-scoreline h3:focus {
+  outline: none;
+}
+
+.essay-scoreline p {
+  margin-top: 5px;
+  font-size: .9rem;
+}
+
+.essay-scoreline > strong {
+  flex: none;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.essay-scoreline > strong span {
+  font-size: 1rem;
+}
+
+.rubric-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.rubric-item {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 14px;
+}
+
+.rubric-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rubric-heading span {
+  flex: none;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.rubric-item p {
+  margin-top: 5px;
+}
+
+.rubric-item .rubric-status {
+  margin-top: 3px;
+  color: #773b5c;
+  font-size: .875rem;
+}
+
+.rubric-item .rubric-status[data-level="1"] {
+  color: #346344;
+}
+
+.rubric-item .rubric-status[data-level="0.5"] {
+  color: #6d4c21;
+}
+
+.self-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.self-grid select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .essay-setup, .self-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .essay-scoreline > strong {
+    font-size: 1.5rem;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1544,7 +1679,838 @@ quiz[9][0][2] = 'Hai hình có phần giao là vùng';
 quiz[9][0][3] = 'Hai hình chỉ có chung đường biên';
 
 
+// project-study.js
+const projectRevision = 'd2dfb90cf2318290bca7180afd8ae9d9a8daeea9';
+const projectSource = 'https://github.com/cuong-bo/HQT_CSDL/blob/' + projectRevision + '/';
+const dbMigrations = 'may-chu/co-so-du-lieu/migrations/';
+
+function extendStudy(topic, detail, section) {
+  const index = topics.length;
+  topics.push(topic);
+  lessonDetails.push(detail);
+  quiz[index] = [];
+  sections[section][1].push(index);
+}
+
+extendStudy({
+  title: 'CSDL quan hệ và chuẩn hóa', tag: 'CSDL căn bản', icon: 'layers',
+  ref: 'Kiến thức học phần · mô hình quan hệ',
+  desc: 'Phân biệt CSDL, hệ quản trị, lược đồ, khóa và quan hệ giữa các bảng.',
+  notes: [
+    ['CSDL, DBMS và ứng dụng', 'CSDL là tập dữ liệu được tổ chức. Hệ quản trị CSDL cung cấp cách định nghĩa, truy vấn, cập nhật, phân quyền và phục hồi dữ liệu. Huế Travel dùng PostgreSQL làm hệ quản trị. Giao diện Windows dùng API để khai thác dữ liệu.'],
+    ['Lược đồ và dữ liệu tại một thời điểm', 'Lược đồ quy định bảng, cột, kiểu dữ liệu và ràng buộc. Bản ghi là dữ liệu hiện có. Thêm một địa điểm làm tăng số dòng. Thêm cột giờ đóng cửa thay đổi lược đồ.'],
+    ['Mô hình quan hệ', 'Một dòng biểu diễn một bản ghi, một cột là một thuộc tính. Khóa chính có thể gồm nhiều cột. Khóa ngoại biểu diễn tham chiếu. Ảnh và địa điểm là quan hệ nhiều–một. Tài khoản và các địa điểm yêu thích là nhiều–nhiều.'],
+    ['Chuẩn hóa theo phụ thuộc', '1NF yêu cầu mỗi ô chứa một giá trị theo miền đơn trị, tránh nhóm cột lặp. 2NF yêu cầu thuộc tính không khóa phụ thuộc đầy đủ vào toàn bộ khóa ứng viên. 3NF xử lý phụ thuộc bắc cầu qua thuộc tính không khóa trong ví dụ thiết kế thông thường. Mục đích là giảm trùng lặp và bất thường khi thêm, sửa hoặc xóa.']
+  ],
+  q: [
+    ['Dùng ví dụ Huế Travel để phân biệt ứng dụng, CSDL và hệ quản trị CSDL.', 'WinForms là ứng dụng người dùng thao tác. Các bảng địa điểm, tài khoản và yêu thích tạo thành dữ liệu được tổ chức. PostgreSQL là hệ quản trị dùng để lưu, truy vấn và kiểm soát dữ liệu.', 'PostGIS bổ sung gì cho PostgreSQL?', 'Các kiểu và hàm xử lý dữ liệu không gian.'],
+    ['Tại sao không lưu tên tài khoản và tên địa điểm trong từng dòng favorite?', 'Tên phụ thuộc lần lượt vào mã tài khoản và mã điểm. Lưu lặp theo từng cặp dễ tạo nhiều bản sao lệch nhau khi đổi tên. Bảng favorite chỉ cần cặp khóa và thuộc tính của việc yêu thích.', 'Cần hiện tên thì làm thế nào?', 'Nối sang bảng app_user và poi theo khóa ngoại.'],
+    ['Với một hành trình gồm nhiều điểm, thiết kế lưu thứ tự thế nào?', 'Dùng bảng hành trình và bảng mục hành trình. Mỗi mục có mã hành trình, vị trí và mã địa điểm. Khóa ghép mã hành trình và vị trí ngăn hai mục chiếm cùng thứ tự.', 'Vì sao không lưu cả danh sách vào một chuỗi?', 'Tách mục thành dòng để truy vấn, sắp xếp và ràng buộc từng tham chiếu.']
+  ]
+}, {
+  focus: 'Đọc một mô hình quan hệ và giải thích lý do tách bảng bằng phụ thuộc dữ liệu.',
+  example: 'Bảng giả định YeuThich(user_id, poi_id, ten_diem, ngay_luu) có khóa (user_id, poi_id). ten_diem chỉ phụ thuộc poi_id, nên chuyển tên về poi. Mỗi lần tên địa điểm đổi, chỉ cập nhật một nơi. Ngày lưu vẫn nằm trong favorite vì nó mô tả quan hệ yêu thích của cặp.',
+  table: {
+    headers: ['Quan hệ', 'Cách biểu diễn', 'Ví dụ'],
+    rows: [
+      ['1–1', 'Khóa ngoại có ràng buộc UNIQUE khi cần tối đa một bản ghi tương ứng.', 'Hồ sơ mở rộng của tài khoản trong một thiết kế giả định.'],
+      ['1–n', 'Khóa ngoại lưu ở phía n.', 'Một poi có nhiều poi_photo.'],
+      ['n–n', 'Bảng trung gian giữ hai khóa ngoại.', 'favorite nối app_user và poi.']
+    ]
+  },
+  oral: 'Em phân biệt CSDL là dữ liệu được tổ chức, còn PostgreSQL là hệ quản trị. Trong mô hình quan hệ, khóa chính nhận dạng bản ghi và khóa ngoại duy trì tham chiếu. Ví dụ một người có thể thích nhiều địa điểm và một điểm có nhiều người thích, nên thiết kế bảng favorite chứa hai mã. Tên điểm nằm ở poi để tránh lặp theo từng lượt yêu thích. Khi hiển thị, dùng phép nối lấy tên từ bảng gốc.',
+  terms: [
+    ['Lược đồ khác dữ liệu hiện có ở điểm nào?', 'Lược đồ mô tả cấu trúc và ràng buộc. Dữ liệu hiện có là các giá trị được lưu theo lược đồ.'],
+    ['Phụ thuộc bộ phận xuất hiện khi nào?', 'Một thuộc tính không khóa chỉ phụ thuộc vào một phần của khóa ứng viên ghép.']
+  ],
+  source: ['PostgreSQL 17 · Ràng buộc dữ liệu', 'https://www.postgresql.org/docs/17/ddl-constraints.html']
+}, 0);
+
+extendStudy({
+  title: 'SQL căn bản và giao dịch', tag: 'CSDL căn bản', icon: 'server',
+  ref: 'Kiến thức học phần · PostgreSQL 17',
+  desc: 'Lọc, nối, tổng hợp dữ liệu và xử lý thao tác ghi nhiều bước.',
+  notes: [
+    ['Câu lệnh và mục đích', 'CREATE TABLE, ALTER TABLE và DROP TABLE thay đổi cấu trúc. SELECT đọc dữ liệu. INSERT, UPDATE và DELETE thay đổi bản ghi. Phân quyền thực hiện bằng GRANT/REVOKE; COMMIT và ROLLBACK điều khiển giao dịch.'],
+    ['Cách đọc truy vấn', 'FROM/JOIN xác định nguồn, WHERE lọc dòng, GROUP BY gom nhóm, HAVING lọc nhóm, SELECT tạo kết quả và ORDER BY xác định thứ tự hiển thị. Dùng IS NULL để kiểm tra giá trị thiếu.'],
+    ['INNER JOIN và LEFT JOIN', 'INNER JOIN lấy những cặp khớp. LEFT JOIN giữ cả các dòng bên trái chưa có bản ghi khớp và điền NULL phía phải. Đặt điều kiện lọc bảng con trong ON nếu muốn giữ các dòng cha chưa có bảng con phù hợp.'],
+    ['Giao dịch và ACID', 'Atomicity giúp các bước cùng hoàn tất hoặc cùng hoàn tác. Consistency giữ các ràng buộc và quy tắc nghiệp vụ được thực thi. Isolation kiểm soát tương tác giữa giao dịch đồng thời. Durability giữ các thay đổi đã xác nhận theo bảo đảm lưu trữ của DBMS.']
+  ],
+  q: [
+    ['Muốn lấy tất cả địa điểm cùng số đánh giá hiển thị, kể cả nơi chưa có đánh giá, em truy vấn thế nào?', 'LEFT JOIN từ poi đến review. Lọc visible ở điều kiện nối, nhóm theo mã địa điểm và dùng COUNT(review.id) để dòng không có đánh giá ra 0.', 'Đặt điều kiện visible ở WHERE thì sao?', 'Dòng có cột review là NULL bị loại, nên các địa điểm không có đánh giá phù hợp có thể biến mất.'],
+    ['Khi lưu một hành trình có nhiều mục, vì sao dùng giao dịch?', 'Tạo hành trình và các mục trong một giao dịch để bảo đảm toàn bộ cùng được ghi. Nếu một mục vi phạm tham chiếu, có thể hoàn tác cả thao tác.', 'Hai người cùng lưu thì sao?', 'Khóa, ràng buộc và mức cô lập hỗ trợ hệ quản trị duy trì dữ liệu hợp lệ khi có tác vụ đồng thời.'],
+    ['COUNT(*) và COUNT(cột) khác nhau thế nào?', 'COUNT(*) đếm dòng. COUNT(cột) đếm giá trị khác NULL của cột. Sau LEFT JOIN, COUNT mã của bảng con có thể bằng 0.', 'Nếu một địa điểm xuất hiện do nhiều ảnh?', 'Dùng mã phân biệt hoặc tổng hợp ảnh trước khi ghép với các kết quả khác.']
+  ]
+}, {
+  focus: 'Giải thích được vì sao một truy vấn đúng cú pháp vẫn có thể đếm sai kết quả.',
+  example: 'Bài tập dùng tên bảng trong migration của Huế Travel. Đếm đánh giá đang hiển thị cho mỗi địa điểm còn hiệu lực. Cột r.id của các địa điểm chưa có đánh giá mang NULL sau phép nối, vì vậy COUNT(r.id) cho 0.',
+  code: 'SELECT p.id, p.ten, COUNT(r.id) AS so_danh_gia\nFROM poi AS p\nLEFT JOIN review AS r\n  ON r.poi_id = p.id AND r.status = \'visible\'\nWHERE p.deleted_at IS NULL\nGROUP BY p.id, p.ten\nORDER BY so_danh_gia DESC, p.id;',
+  oral: 'Em xác định dữ liệu cần từ poi và review. Vì yêu cầu lấy cả địa điểm chưa có đánh giá, em dùng LEFT JOIN và đưa điều kiện review đang hiển thị vào ON. Sau đó nhóm theo mã địa điểm, dùng COUNT của mã đánh giá để dòng NULL được đếm là 0. Nếu chỉ giữ địa điểm có từ ba đánh giá, em dùng HAVING với COUNT sau GROUP BY. Khi ghi nhiều bước cho hành trình, giao dịch bảo đảm các thay đổi được xác nhận cùng nhau.',
+  terms: [
+    ['Điều kiện dựa trên COUNT đặt ở đâu?', 'HAVING lọc nhóm sau tổng hợp. WHERE lọc từng dòng trước khi nhóm.'],
+    ['Isolation trong ACID nói về điều gì?', 'Cách các giao dịch đồng thời quan sát và tác động đến nhau theo mức cô lập.']
+  ],
+  source: ['PostgreSQL 17 · JOIN', 'https://www.postgresql.org/docs/17/tutorial-join.html']
+}, 0);
+
+extendStudy({
+  title: 'Bảng và chỉ mục của Huế Travel', tag: 'Dữ liệu đồ án', icon: 'server',
+  ref: 'Mã nguồn Huế Travel · migrations V003, V004, V006 và từ điển dữ liệu',
+  desc: 'Đọc tên bảng thật và giải thích dữ liệu phục vụ từng tính năng.',
+  notes: [
+    ['Địa điểm và địa giới', 'poi có mã id, nhóm, tên, thuộc tính và geom kiểu Point với SRID 3405. ranh_xa và ranh_tinh lưu MultiPolygon cùng SRID. Các bảng có chỉ mục GiST trên geom.'],
+    ['Tìm kiếm có dấu và không dấu', 'ten_khong_dau là cột sinh từ tên đã hạ chữ và bỏ dấu. GIN kết hợp pg_trgm hỗ trợ truy vấn chuỗi phù hợp. Chỉ mục GiST trên geom hỗ trợ truy vấn theo vị trí.'],
+    ['Đồ thị mạng đường', 'ways lưu đoạn với source, target và chi phí hai chiều. ways_vertices lưu nút của đồ thị. poi_snap liên kết địa điểm với mạng, lưu khoảng cách và dấu hiệu xa đường.'],
+    ['Dữ liệu cá nhân và nghiệp vụ', 'favorite có khóa ghép user_id và poi_id. itinerary và itinerary_item lưu đầu mục, người sở hữu và thứ tự điểm. review giới hạn rating từ 1 đến 5, mỗi cặp user_id và poi_id chỉ có một đánh giá.']
+  ],
+  q: [
+    ['Các bảng nào tham gia khi người dùng lưu một hành trình có thứ tự?', 'itinerary lưu tên và chủ sở hữu, itinerary_item lưu từng mục có position và poi_id tham chiếu poi.', 'Vì sao chọn hai cột itinerary_id và position làm khóa?', 'Mỗi vị trí chỉ xuất hiện một lần trong một hành trình, và hành trình khác được dùng cùng số thứ tự.'],
+    ['Trong lớp dữ liệu máy chủ, điểm du lịch, xã và đường lần lượt dùng gì?', 'poi dùng Point 3405. ranh_xa dùng MultiPolygon 3405. ways biểu diễn cạnh dạng đường và giữ thông tin đồ thị.', 'Chỉ có hình đường đã đủ để tính Dijkstra chưa?', 'Cần nút đầu cuối, chiều đi và trọng số của từng cạnh.'],
+    ['Tìm “dai noi” và tìm điểm trong một phường dùng hai chỉ mục khác nhau thế nào?', 'Tìm theo tên khai thác tên không dấu cùng GIN/pg_trgm. Tìm theo vị trí khai thác geometry và GiST để lọc ứng viên diễn ra hiệu quả.', 'Tại sao cần phép hình học chính xác sau lọc hộp bao?', 'Hộp bao giao nhau vẫn có thể bao quanh hình không giao nhau.']
+  ]
+}, {
+  focus: 'Liên hệ một chức năng với bảng, kiểu hình học và ràng buộc trong mã nguồn.',
+  example: 'Khi thay đổi tên địa điểm trong poi, giá trị tìm kiếm ten_khong_dau sinh lại từ tên. Bản ghi yêu thích vẫn trỏ bằng poi_id. Khi chồng điểm với ranh_xa, hai lớp có cùng hệ 3405 để dùng điều kiện hình học.',
+  table: {
+    headers: ['Bảng', 'Ý nghĩa', 'Quy tắc chính'],
+    rows: [
+      ['poi', 'Điểm đến, thuộc tính, trạng thái.', 'id là khóa chính. geom là Point 3405 bắt buộc.'],
+      ['ranh_xa', 'Phạm vi xã/phường.', 'ma_xa là khóa chính. geom là MultiPolygon 3405.'],
+      ['ways ↔ ways_vertices', 'Cạnh và nút của mạng giao thông.', 'source/target xác định đầu cạnh, chi phí mô tả chiều được phép đi.'],
+      ['favorite, review', 'Yêu thích và đánh giá gắn người dùng với địa điểm.', 'Mỗi cặp tài khoản–địa điểm duy nhất trong từng bảng.'],
+      ['itinerary, itinerary_item', 'Hành trình và các điểm theo thứ tự.', 'Khóa ghép (itinerary_id, position) cho bảng mục.']
+    ]
+  },
+  oral: 'Bảng poi lưu địa điểm, ranh_xa lưu vùng và ways lưu các đoạn đường. Bảng ways_vertices xác định nút của mạng. PostgreSQL hỗ trợ lưu, PostGIS dùng kiểu geometry, GiST hỗ trợ tra theo vị trí. Tìm theo tên dùng cột không dấu cùng chỉ mục GIN/pg_trgm. Với dữ liệu cá nhân, favorite nối tài khoản với địa điểm bằng hai mã. Khi lưu một lộ trình, bảng itinerary giữ thông tin chung còn itinerary_item biểu diễn từng vị trí.',
+  terms: [
+    ['ten_khong_dau được tạo để làm gì?', 'Chuẩn hóa tên bằng cách hạ chữ và bỏ dấu, phục vụ tìm kiếm tên gõ có hoặc không dấu.'],
+    ['Tách lưu đường và nút nhằm mục đích gì?', 'Đường có hình học để vẽ. Các mã đầu và cuối nối đến nút tạo liên kết đồ thị để tìm tuyến.']
+  ],
+  source: ['Huế Travel · Từ điển dữ liệu', projectSource + 'tai-lieu/tai-lieu-du-lieu.md']
+}, 1);
+
+extendStudy({
+  title: 'Thao tác thực hành Huế Travel', tag: 'Tình huống', icon: 'map',
+  ref: 'Mã nguồn máy khách Huế Travel · MainForm, các panel bản đồ và lộ trình',
+  desc: 'Tập trình bày thao tác theo màn hình, dữ liệu gửi, và kết quả quan sát.',
+  notes: [
+    ['Khám phá và nhận dạng', 'Khám phá cập nhật theo vùng bản đồ đang xem. Người dùng có thể tìm tên, chọn nhóm, chọn mục trong danh sách hoặc bấm điểm trên bản đồ để mở thẻ chi tiết. Nút “Khoảnh khắc ở đây” lọc bài theo địa điểm khi tính năng khả dụng.'],
+    ['Chọn điểm và tính tuyến', 'Trong Lộ trình, dùng “Gợi ý điểm bắt đầu” để chọn một nơi hoặc dùng “Chọn trên bản đồ” rồi bấm một vị trí. Bấm “Thêm điểm đến từ danh sách địa điểm”, hoặc thêm từ thẻ. Sau thao tác “Tìm đường”, chờ API trả kết quả từng chặng.'],
+    ['Điều khiển và kết thúc', 'Bảng kết quả có tổng quãng đường, thời gian, chặng, tạm dừng, chạy lại, tốc độ phát và xem toàn tuyến. Nút “Lưu” xuất tệp .txt. “Dừng lại” xóa phần trình diễn và đưa bảng lập tuyến về trạng thái chọn lại.'],
+    ['Đăng nhập theo nhu cầu', 'Mở mục Hồ sơ khi đang ở chế độ Khách sẽ yêu cầu đăng nhập. Yêu thích, đánh giá, báo sai, lưu hành trình cá nhân và thao tác ghi trong bản tin dùng phiên đã xác thực.']
+  ],
+  q: [
+    ['Hãy mô tả thao tác tìm tuyến với một điểm bắt đầu do người dùng ghim.', 'Chọn Lộ trình, bấm Chọn trên bản đồ và ghim vị trí gần mạng. Thêm các điểm dừng khác nhau rồi bấm Tìm đường. API gắn điểm ghim vào đoạn gần mạng, tính tuyến và trả các chặng để vẽ.', 'Khi chọn quá xa mạng thì sao?', 'Mã nguồn RoutePlanService trả thông báo chọn điểm gần đường hơn khi điểm tự do vượt ngưỡng 1.500 m.'],
+    ['Nút “Dừng lại” và nút “Tạm dừng” khác nhau về thao tác?', 'Tạm dừng giữ tuyến và dừng diễn tiến xe để chạy tiếp. Dừng lại dọn tuyến mô phỏng, đặt lại trạng thái nhập và mở lại bảng Lộ trình.', 'Nút Lưu trên bảng kết quả xuất gì?', 'Một tệp văn bản lịch trình, gồm các chặng di chuyển.'],
+    ['Muốn xác nhận điểm vừa lưu yêu thích đã gắn tài khoản, trình diễn thế nào?', 'Đăng nhập, mở thẻ, bấm yêu thích. Mở Hồ sơ và kiểm tra danh sách Yêu thích có điểm đó. Đọc lại danh sách để xác nhận dữ liệu đã lưu.', 'Nếu vào với tư cách Khách?', 'Ứng dụng đề nghị đăng nhập trước thao tác ghi.']
+  ]
+}, {
+  focus: 'Thực hành trình bày một chuỗi thao tác và xác định kết quả cần kiểm tra.',
+  example: 'Tình huống từ bản đồ tới tuyến. Gõ “dai noi” và chọn thẻ. Thêm vào Lộ trình, chọn một điểm bắt đầu khác, thêm Thiên Mụ rồi bấm Tìm đường. Chọn một chặng để xem trên bản đồ, thử tạm dừng hoặc đổi x2. Dùng Dừng lại để trở về bảng lập tuyến.',
+  table: {
+    headers: ['Mục giao diện', 'Thao tác', 'Kết quả kiểm tra'],
+    rows: [
+      ['Khám phá', 'Di chuyển bản đồ rồi chọn một mục mới trong danh sách.', 'Danh sách theo vùng xem và hiện thẻ khi chọn.'],
+      ['Lộ trình', 'Chọn điểm đầu, thêm tối đa 12 điểm dừng và Tìm đường.', 'Bảng chặng, tuyến vẽ theo mạng đường, quãng đường và thời gian.'],
+      ['Trợ lý', 'Hỏi giờ mở cửa hoặc yêu cầu gợi ý tuyến.', 'Câu trả lời và liên kết mở điểm/tuyến khi có kết quả phù hợp.'],
+      ['Khoảnh khắc', 'Chia sẻ khoảnh khắc, đính kèm ảnh/điểm/lộ trình khi được bật.', 'Thông báo đã đăng hoặc chờ duyệt.'],
+      ['Hồ sơ', 'Đăng nhập, đã lưu yêu thích hoặc lộ trình.', 'Danh sách thuộc đúng tài khoản.']
+    ]
+  },
+  oral: 'Em mở Lộ trình, chọn điểm bắt đầu từ gợi ý hoặc ghim trực tiếp trên bản đồ. Em thêm điểm đến và bấm Tìm đường. API kiểm tra danh sách, gắn vị trí vào mạng, tính các chặng và trả kết quả. Em có thể xem từng chặng, tạm dừng, chạy lại, chọn tốc độ trình diễn hoặc xuất tệp văn bản. Khi kết thúc, Dừng lại xóa tuyến mô phỏng và trả về bảng lập tuyến.',
+  terms: [
+    ['Bản đồ nền được vẽ ở đâu?', 'MapWinGIS ở máy khách đọc dữ liệu cục bộ đã tải. API phụ trách dữ liệu trực tuyến và tính tuyến.'],
+    ['“Chọn trên bản đồ” khác chọn địa điểm xuất phát ở đầu vào nào?', 'Một cách gửi tọa độ ghim, một cách gửi mã địa điểm đã có.']
+  ],
+  source: ['Huế Travel · Mã màn hình Lộ trình', projectSource + 'may-khach/ung-dung/Panels/RouteOptimizer/RouteOptimizerPanel.cs']
+}, 1);
+
+// Leave established topic identifiers stable for bookmarks and stored progress.
+for (const [section, position, indices] of [[0, 0, [18, 19]], [1, 2, [20]], [1, 7, [21]]]) {
+  const list = sections[section][1];
+  const ordered = list.filter(id => !indices.includes(id));
+  ordered.splice(position, 0, ...indices);
+  sections[section][1] = ordered;
+}
+
+lessonDetails[2].source = ['Huế Travel · Công nghệ và vai trò thư viện', projectSource + 'tai-lieu/thu-vien-su-dung.md'];
+lessonDetails[3].source = ['Huế Travel · pgRouting và mạng đường', projectSource + 'tai-lieu/pgrouting.md'];
+lessonDetails[4].source = ['Huế Travel · Dịch vụ lập lộ trình', projectSource + 'may-chu/api/Routing/RoutePlanService.cs'];
+lessonDetails[10].source = ['Huế Travel · Luồng giao diện', projectSource + 'may-khach/ung-dung/Shell/MainForm.cs'];
+lessonDetails[11].source = ['Huế Travel · Ràng buộc các tính năng tài khoản', projectSource + dbMigrations + 'V006__roles_features.sql'];
+lessonDetails[12].source = ['Huế Travel · Khoảnh khắc trên máy khách', projectSource + 'may-khach/ung-dung/Panels/Feed/FeedPanel.cs'];
+
+topics[12].notes[2][1] = 'Khi Khoảnh khắc được bật, người dùng đăng nhập, chọn “Chia sẻ khoảnh khắc”, viết nội dung và có thể gắn ảnh, địa điểm hoặc lộ trình. Máy chủ xét điều kiện để hiển thị hoặc đưa vào hàng chờ. Trong cấu hình mặc định của kho mã, tính năng này tắt.';
+lessonDetails[12].oral = 'Trợ lý nhận câu hỏi tiếng Việt. Máy chủ tra cứu địa điểm hoặc gọi công cụ tính tuyến rồi trả kết quả để ứng dụng trình bày. Em kiểm tra giờ và giá bằng dữ liệu của đúng địa điểm, còn tuyến bằng kết quả định tuyến. Khoảnh khắc là bản tin người dùng đóng góp. Tài khoản đăng nhập, mở “Chia sẻ khoảnh khắc”, soạn và gửi bài khi tính năng đã bật. Máy chủ trả trạng thái hiển thị hoặc chờ duyệt.';
+scenarios[5].steps[0][1] = 'Khi bản tin được bật, đăng nhập, chọn “Chia sẻ khoảnh khắc” và soạn bài. Có thể gắn ảnh, địa điểm hoặc lộ trình.';
+
+scenarios.push({
+  label: 'Điểm đầu ghim trên bản đồ',
+  steps: [
+    ['Thao tác', 'Trong Lộ trình, bấm “Chọn trên bản đồ”, ghim vị trí, thêm điểm đến rồi bấm “Tìm đường”.'],
+    ['Yêu cầu', 'Máy khách gửi tọa độ xuất phát và các mã điểm dừng.'],
+    ['Xử lý', 'Máy chủ kiểm tra tọa độ, khoảng cách tới mạng liên thông và tìm chặng xuất phát từ điểm ghim.'],
+    ['Kết quả', 'Bản đồ hiện các chặng. Nếu ghim tự do quá xa mạng đường, ứng dụng báo chọn lại gần đường.']
+  ],
+  prompt: 'Ngưỡng 150 m và 1.500 m liên quan đến hai trường hợp nào?',
+  reply: '150 m là mốc gắn cờ xa_duong ở poi_snap cho địa điểm. Mã kiểm tra điểm đầu tự do từ chối khi khoảng cách đến mạng vượt 1.500 m.'
+}, {
+  label: 'Đọc và lưu kết quả tuyến',
+  steps: [
+    ['Thao tác', 'Sau khi Tìm đường thành công, chọn một chặng trong bảng kết quả.'],
+    ['Xử lý', 'Máy khách phóng tới chặng đang chọn. Tốc độ x1, x2, x4 hoặc x8 điều khiển xe mô phỏng.'],
+    ['Lưu', 'Nút Lưu của bảng kết quả mở hộp thoại xuất lịch trình .txt vào máy.'],
+    ['Kết thúc', 'Dừng lại xóa tuyến trình diễn, đặt lại thông tin nhập và mở bảng Lộ trình.']
+  ],
+  prompt: 'Xuất tệp .txt và lưu trong Hồ sơ khác nhau ở kết quả nào?',
+  reply: 'Xuất tạo tệp văn bản ở máy. Lưu trong Hồ sơ gắn hành trình có thứ tự với tài khoản ở máy chủ.'
+});
+
+
+// project-questions.js
+// Each answer set starts with its correct choice. Review shuffles the displayed order.
+const projectQuiz = {
+  1: [
+    ['Cột poi.geom ở SRID 3405. Khi lọc các điểm trong bán kính 500 m, tâm truy vấn dùng tọa độ nào?', 'Geometry cùng SRID 3405', 'Geometry 4326 với ngưỡng 500', 'Geometry bất kỳ có tọa độ x/y', 'Hai geometry dùng chung hệ tọa độ. EPSG:3405 có đơn vị mét nên ngưỡng 500 là 500 m.'],
+    ['Với điểm longitude/latitude đã biết là WGS 84, sau khi tạo và gán SRID 4326 cần thao tác nào để đổi sang VN-2000 / UTM 48N?', 'ST_Transform sang 3405', 'ST_SetSRID sang 3405 trực tiếp', 'ST_SRID với đối số 3405', 'ST_Transform tính lại các giá trị tọa độ. ST_SetSRID chỉ gán mã hệ.']
+  ],
+  2: [
+    ['Cặp thành phần nào thực hiện lần lượt vẽ bản đồ và gửi yêu cầu HTTP ở máy khách?', 'MapWinGIS và HttpClient', 'PostGIS và Npgsql', 'pgRouting và Caddy', 'MapWinGIS vẽ lớp và đối tượng. HttpClient là thư viện gửi yêu cầu HTTP từ mã .NET.'],
+    ['Công cụ nào hỗ trợ đọc dữ liệu địa lý và đi kèm MapWinGIS trong bộ cài?', 'GDAL/OGR', 'BCrypt', 'pg_trgm', 'GDAL/OGR hỗ trợ đọc định dạng không gian. BCrypt băm mật khẩu, pg_trgm phục vụ so khớp chuỗi.'],
+    ['Npgsql nhận dữ liệu từ tầng nào khi ứng dụng WinForms yêu cầu danh sách điểm?', 'API dùng Npgsql để truy vấn PostgreSQL', 'WinForms dùng Npgsql để gửi HTTP tới Caddy', 'MapWinGIS dùng Npgsql để đọc shapefile', 'Máy khách gọi API qua HTTP. Máy chủ thông qua Npgsql làm việc với CSDL.'],
+    ['Công nghệ nào dùng để tạo bộ cài Windows trong kho mã?', 'Inno Setup', 'Docker Compose', 'PostGIS', 'Inno Setup dựng bộ cài cho máy khách. Docker Compose tổ chức các dịch vụ trên máy chủ.']
+  ],
+  3: [
+    ['Trong bảng ways, reverse_cost âm nói lên điều gì?', 'Chiều đi ngược của cạnh bị cấm trong đồ thị', 'Cạnh ngược được đi với thời gian âm', 'Hai nút bị trùng mã', 'Giá trị âm biểu thị chiều đó bị loại khỏi đồ thị định tuyến. Cạnh được dùng có chi phí không âm.'],
+    ['Bảng nào ghi vị trí gắn và khoảng cách địa điểm đến đường gần?', 'poi_snap', 'itinerary_item', 'ranh_xa', 'poi_snap nối điểm đến với mạng đường và lưu dữ liệu khoảng cách.'],
+    ['Giữa hai nút liên thông mạnh trong đồ thị có hướng, điều gì đúng?', 'Đi được từ nút này tới nút kia và có đường quay về', 'Chỉ cần đi được ở một hướng', 'Hai nút phải nối trực tiếp bằng một cạnh', 'Liên thông mạnh đòi hỏi khả năng đi hai chiều qua một hoặc nhiều cạnh phù hợp.'],
+    ['Đoạn dài 450 m, vận tốc gán 27 km/h có chi phí thời gian bao nhiêu?', '60 giây', '16,67 giây', '7,5 giây', 'Đổi 27 km/h thành 7,5 m/s. 450 chia 7,5 bằng 60 giây.']
+  ],
+  4: [
+    ['Máy chủ dùng kết quả của pgr_dijkstraCostMatrix cho bước nào?', 'Cung cấp chi phí giữa cặp nút để chọn thứ tự ghé', 'Vẽ đường trực tiếp bằng MapWinGIS', 'Thay hình học của các điểm du lịch', 'Ma trận chi phí cung cấp dữ liệu đầu vào cho việc chọn thứ tự. Cạnh từng chặng lấy ở bước tìm tuyến.'],
+    ['Giả sử tối ưu một hành trình mở. Khi đã ghé toàn bộ điểm, thuật toán cần so sánh gì?', 'Tổng chi phí của các phương án theo điểm kết thúc', 'Tổng chi phí cộng vòng quay về bắt buộc', 'Số ký tự trong tên điểm kết thúc', 'Lộ trình mở kết thúc tại điểm đã ghé cuối cùng. Chọn điểm kết thúc có tổng chi phí nhỏ nhất.'],
+    ['Tùy chọn optimize=false trong RoutePlanService làm gì?', 'Giữ thứ tự stopIds rồi vẫn tính từng chặng', 'Chỉ trả về các mã địa điểm, bỏ qua tuyến', 'Buộc sắp xếp theo quãng đường thay thời gian', 'Mã nguồn bỏ bước tối ưu thứ tự, vẫn dựng từng chặng theo danh sách đầu vào.']
+  ],
+  7: [
+    ['Điểm nằm đúng trên đường biên của ranh_xa. Hàm nào nhận nó là được vùng bao phủ?', 'ST_Covers(ranh_xa.geom, poi.geom)', 'ST_Disjoint(ranh_xa.geom, poi.geom)', 'ST_Within(ranh_xa.geom, poi.geom)', 'Covers tính cả phần biên. Chiều đối số đặt vùng trước, điểm sau.'],
+    ['Muốn chọn POI trong khoảng cách tối đa đến đường, hàm nào trả kết quả đúng/sai trực tiếp?', 'ST_DWithin', 'ST_Intersection', 'ST_AsText', 'ST_DWithin so sánh với ngưỡng. ST_Intersection tạo hình học phần giao.'],
+    ['Sau ST_Intersection giữa một đường và vùng, dùng hàm nào để tính độ dài hình học phần giao?', 'ST_Length', 'ST_Area', 'ST_SRID', 'Đo chiều dài của kết quả giao. SRID phù hợp quyết định đơn vị chiều dài.']
+  ],
+  8: [
+    ['Bảng review có UNIQUE(user_id, poi_id). Nó bảo đảm điều gì?', 'Một tài khoản có tối đa một đánh giá cho cùng địa điểm', 'Mỗi địa điểm chỉ có tối đa một đánh giá', 'Mỗi tài khoản chỉ được đánh giá một địa điểm', 'Ràng buộc áp dụng trên cặp giá trị. Mỗi thành phần có thể xuất hiện ở nhiều cặp khác nhau.'],
+    ['Cột geom của poi có NOT NULL. Quy tắc trực tiếp là gì?', 'Mỗi dòng poi phải có giá trị hình học', 'Mỗi giá trị hình học phải khác mọi hình học khác', 'Mỗi giá trị hình học tự động bằng Point(0 0)', 'NOT NULL ngăn giá trị thiếu. Kiểu geometry(Point, 3405) là quy tắc riêng.'],
+    ['Mã địa điểm ghi ở favorite phải tồn tại trong poi. Chọn ràng buộc nào?', 'FOREIGN KEY', 'DEFAULT', 'CHECK chỉ kiểm tra độ dài', 'Khóa ngoại khai báo quan hệ tham chiếu tới mã được nhận diện ở bảng poi.'],
+    ['CHECK(rating BETWEEN 1 AND 5) dùng cùng NOT NULL để làm gì?', 'Bắt buộc có điểm đánh giá và giới hạn từ 1 đến 5', 'Tự đặt mọi điểm thành 5', 'Chặn nhiều tài khoản chấm cùng điểm', 'NOT NULL xử lý trường hợp bỏ trống. CHECK giới hạn miền giá trị.']
+  ],
+  9: [
+    ['Chỉ mục nào dự án tạo trên poi.geom?', 'GiST', 'GIN với gin_trgm_ops trên geom', 'Chỉ mục B-tree ghép với rating', 'Migration V003 tạo GiST cho hình học. GIN trigram dùng trên ten_khong_dau.'],
+    ['Kiểm tra sau nhập để phát hiện điểm bị đảo kinh/vĩ độ hiệu quả nhất là gì?', 'Đối chiếu vị trí một số điểm đã biết với lớp tham chiếu', 'Đếm số lượng dòng duy nhất', 'Kiểm tra cột tên đều có chữ', 'Số bản ghi có thể đúng dù tọa độ sai. Đối chiếu vị trí giúp phát hiện sai trục và sai hệ.'],
+    ['Nếu SELECT trả nhiều dòng khi nối poi với cả ảnh và đánh giá, cách nào tránh đếm nhân chéo?', 'Tổng hợp mỗi bảng con theo poi_id trước khi nối', 'Đổi LEFT JOIN thành RIGHT JOIN ở mọi chỗ', 'Thêm ORDER BY trước COUNT', 'Ảnh và đánh giá đều có quan hệ một–nhiều. Tổng hợp riêng giúp mỗi bảng con trả một hàng cho mỗi poi.']
+  ],
+  10: [
+    ['Mục Khám phá cập nhật danh sách theo điều gì trong MainForm?', 'Vùng bản đồ đang xem sau khi khung nhìn thay đổi', 'Chỉ theo tài khoản đăng nhập lần đầu', 'Thứ tự tuyến đã lưu gần nhất', 'ExplorePanel dùng nội dung có trong cửa sổ bản đồ và làm mới sau khi ngừng di chuyển.'],
+    ['Bấm địa điểm trong kết quả tìm để quan sát gì?', 'Vị trí trên bản đồ và thẻ chi tiết', 'Màn hình quản trị người dùng', 'Tệp txt tuyến đã xuất', 'MainForm xử lý chọn địa điểm để đặt khung nhìn và mở thẻ.'],
+    ['Khi nhấn nút “Khoảnh khắc ở đây” trên thẻ địa điểm, mục đích là gì?', 'Lọc bản tin theo địa điểm đang xem', 'Tính lộ trình từ địa điểm này', 'Đổi vai trò tài khoản thành chủ quản', 'Nút liên kết thẻ địa điểm với bảng tin được lọc theo mã POI khi tính năng khả dụng.']
+  ],
+  11: [
+    ['Chủ quản đề nghị sửa thông tin địa điểm mình quản lý. Quy trình nào đúng?', 'Gửi yêu cầu, quản trị viên xem và duyệt trước khi áp dụng', 'Tự sửa tên và vị trí công khai ngay', 'Gửi đánh giá cá nhân để cập nhật địa chỉ tự động', 'Tên và vị trí do quản trị viên quản lý. Đề nghị của chủ quản được lưu để duyệt.'],
+    ['Bảng nào ghi yêu cầu nhận quyền quản lý của một cặp tài khoản – địa điểm?', 'place_owner', 'favorite', 'ways_vertices', 'place_owner có khóa ghép và trạng thái pending, approved, rejected.'],
+    ['Khi muốn tra lại ai đã thay đổi dữ liệu dùng chung và thay đổi gì, dùng thông tin nào?', 'Nhật ký audit_log', 'Chỉ trích xuất lại tên hồ sơ', 'Hệ số tốc độ xe mô phỏng', 'Nhật ký ghi người thực hiện, thao tác, đối tượng, thời điểm và giá trị có liên quan.'],
+    ['Tài khoản có quyền chủ quản đã được duyệt cho địa điểm A. Điều gì xảy ra khi yêu cầu thao tác chủ quản trên B?', 'Máy chủ phải kiểm tra riêng quyền với B', 'Quyền ở A tự động mở cho B', 'Chỉ giao diện cần ẩn nút, API cho phép', 'Quan hệ tài khoản với địa điểm là phạm vi quyền. API kiểm tra theo đối tượng.']
+  ],
+  12: [
+    ['Nếu chế độ Trợ lý chưa được bật, máy khách có thể hiển thị gì?', 'Cẩm nang du lịch tĩnh', 'Trực tiếp khoá API của nhà cung cấp', 'Lịch sử tài khoản của người khác', 'Máy khách có phương án cẩm nang khi không sử dụng được dịch vụ hội thoại.'],
+    ['Khi chia sẻ Khoảnh khắc thành công, trạng thái pending nghĩa là gì?', 'Bài đang chờ quản trị viên duyệt', 'Bài bị xóa vĩnh viễn', 'Bài lập tức hiện cho mọi người', 'FeedPanel hiện thông báo riêng khi máy chủ trả trạng thái đang chờ.'],
+    ['Trợ lý cần giờ mở cửa và giá vé có căn cứ. Dữ liệu nên đến từ đâu?', 'Công cụ tra cứu thông tin địa điểm phía máy chủ', 'Giá trị do mô hình tự ước tính theo mùa', 'Ảnh xem trước trên màn hình mà không đối chiếu dữ liệu', 'Luồng máy chủ có công cụ đọc dữ liệu địa điểm. Giá và giờ lấy từ thông tin đã lưu hoặc ghi rõ chưa cập nhật.']
+  ],
+  13: [
+    ['Một truy vấn lấy các đánh giá của một địa điểm dựa vào cột nào của review?', 'poi_id', 'rating', 'owner_reply', 'poi_id tham chiếu mã điểm. rating và owner_reply là thuộc tính của đánh giá.'],
+    ['Để lọc địa điểm trong một xã rồi đếm theo nhóm, thứ tự đọc phù hợp là gì?', 'Xét quan hệ hình học, lọc dòng rồi nhóm theo nhom', 'Nhóm theo nhom trước khi xác định lớp xã cần nối', 'Chỉ sắp xếp theo nhom và bỏ phép kiểm tra vị trí', 'Điều kiện không gian làm rõ tập bản ghi đầu vào. GROUP BY và COUNT tổng hợp tập đã lọc.'],
+    ['Với poi.geom Point 3405, truy vấn năm điểm ngắn nhất theo khoảng cách hình học cần kết hợp gì?', 'Sắp xếp theo khoảng cách cùng hệ rồi LIMIT 5', 'WHERE khoảng cách bằng 0 rồi SUM', 'GROUP BY khoảng cách và dùng ST_Within giữa hai điểm', 'Tính hoặc sắp xếp theo khoảng cách không gian phù hợp, rồi lấy năm dòng đầu. Đây là khoảng cách hình học.']
+  ],
+  16: [
+    ['Dịch vụ nào phục vụ gói bản đồ nền tĩnh và chuyển tiếp yêu cầu API?', 'Caddy', 'pgRouting', 'Inno Setup', 'Caddy nhận yêu cầu và xử lý chuyển tiếp hoặc phục vụ gói tĩnh.'],
+    ['Số hiệu SHA-256 trong bản kê bản đồ giúp kiểm tra việc gì?', 'Tệp tải về khớp bản kê nội dung', 'Tài khoản có được quyền chủ quản', 'Quãng đường đã tối ưu theo thời gian', 'Máy khách có thể đối chiếu băm của tệp tải với bản kê để kiểm tra tính toàn vẹn.'],
+    ['Phản hồi 401 khi người ở chế độ Khách mở tài nguyên cá nhân báo điều gì?', 'Cần xác thực phiên để dùng tài nguyên', 'Đã tìm thấy tài nguyên và thao tác thành công', 'Bản đồ 3405 chuyển hệ sai', 'Tài nguyên cá nhân cần tài khoản đã xác thực và kiểm tra quyền liên quan.'],
+    ['Trong tài liệu kho mã, dịch vụ thời tiết chính là gì?', 'Open-Meteo', 'OpenCode API', 'Npgsql', 'Open-Meteo cung cấp dữ liệu thời tiết. OpenCode API phục vụ mô hình của Trợ lý.']
+  ],
+  17: [
+    ['Điểm đầu chọn tự do xa mạng liên thông 1.600 m. Kết quả kiểm tra trong RoutePlanService là gì?', 'Từ chối yêu cầu và hướng dẫn chọn gần đường hơn', 'Tự hạ khoảng cách thành 150 m và xử lý tiếp', 'Luôn giữ điểm vì mọi tọa độ đều hợp lệ', 'Điểm đầu tự do bị từ chối khi khoảng cách tới mạng vượt 1.500 m hoặc không gắn được.'],
+    ['Từ giao diện Trợ lý, khi bấm một lộ trình được gợi ý, phần nào thực hiện vẽ tuyến?', 'Máy khách MapWinGIS sau khi nhận dữ liệu tuyến', 'Mô hình hội thoại kết xuất lại bản đồ', 'Caddy chuyển tuyến thành shapefile để vẽ', 'Máy khách đảm nhiệm hiển thị. Kết quả định tuyến dựa trên công cụ phía máy chủ.'],
+    ['Sau khi người dùng bấm yêu thích, cách nào xác nhận thao tác đã ghi đúng?', 'Mở lại danh sách Yêu thích ở Hồ sơ cùng tài khoản', 'Quan sát biểu tượng được tô màu một lần', 'So sánh độ dài tuyến trước và sau', 'Đọc lại danh sách giúp kiểm tra dữ liệu đã được lưu cho đúng tài khoản.']
+  ],
+  18: [
+    ['Ví dụ nào mô tả lược đồ CSDL?', 'Định nghĩa poi.id là khóa chính và poi.geom là Point 3405', 'Tập các dòng POI hiện có hôm nay', 'Ảnh chụp danh sách địa điểm trên máy khách', 'Lược đồ nêu cấu trúc, kiểu và ràng buộc. Dòng cụ thể là dữ liệu theo lược đồ.'],
+    ['Hệ quản trị CSDL mà Huế Travel dùng là gì?', 'PostgreSQL', 'Hệ tọa độ EPSG:3405', 'WinForms', 'PostgreSQL quản trị dữ liệu. EPSG mô tả hệ tọa độ và WinForms tạo giao diện.'],
+    ['Một khóa ghép (user_id, poi_id) có ý nghĩa gì?', 'Cặp hai giá trị xác định duy nhất một dòng', 'Từng cột phải duy nhất riêng', 'Giá trị hai cột phải bằng nhau', 'Một người có thể có nhiều điểm yêu thích. Cặp ghép mới là định danh bản ghi.'],
+    ['Bảng nào phù hợp để biểu diễn quan hệ người dùng yêu thích nhiều điểm, một điểm được nhiều người yêu thích?', 'Bảng nối có hai khóa ngoại', 'Một trường tên người trong poi', 'Một trường chuỗi ghép mọi mã điểm trong app_user', 'Bảng trung gian lưu từng cặp và kiểm soát tham chiếu cho từng bản ghi.'],
+    ['Tên điểm phụ thuộc vào poi_id, còn khóa của YeuThich là (user_id, poi_id). Vấn đề gì khi lưu tên ở YeuThich?', 'Phụ thuộc bộ phận vào một phần khóa', 'CSDL không có dữ liệu quan hệ', 'Khóa ngoại buộc tên phải trống', 'Tên địa điểm phụ thuộc chỉ vào poi_id. Đặt tên ở bảng poi để giảm lặp.'],
+    ['Tách tên nhóm ra bảng nhóm khi mã nhóm quyết định tên nhóm giải quyết dạng phụ thuộc nào trong bảng điểm?', 'Phụ thuộc bắc cầu từ mã điểm qua mã nhóm đến tên nhóm', 'Mối quan hệ giữa hình học và SRID', 'Mọi phụ thuộc hàm biến mất', 'Nếu lưu cả mã và tên nhóm ở bảng điểm, tên nhóm lặp lại qua nhiều điểm cùng nhóm.']
+  ],
+  19: [
+    ['Lệnh nào thay đổi cấu trúc của bảng đang tồn tại?', 'ALTER TABLE', 'UPDATE', 'SELECT', 'ALTER TABLE thay đổi lược đồ. UPDATE thay giá trị trong hàng dữ liệu.'],
+    ['Để kiểm tra trường giờ mở cửa chưa có giá trị trong PostgreSQL, dùng điều kiện gì?', 'gio_mo IS NULL', 'gio_mo = NULL', 'gio_mo = 0', 'IS NULL kiểm tra giá trị thiếu. Phép so sánh bằng với NULL cho kết quả không xác định.'],
+    ['Muốn lấy các nhóm có ít nhất năm điểm sau khi tổng hợp, điều kiện COUNT đặt ở đâu?', 'HAVING', 'ORDER BY', 'LIMIT', 'HAVING lọc kết quả theo nhóm. WHERE lọc các dòng trước khi nhóm.'],
+    ['LEFT JOIN từ poi sang review. Điểm A không có đánh giá. COUNT(review.id) cho A là bao nhiêu?', '0', '1', 'NULL', 'Dòng được giữ từ phía poi. Mã đánh giá NULL và COUNT(cột) bỏ qua giá trị đó.'],
+    ['Khi ghi lộ trình, thêm mục thứ hai bị lỗi. Dùng gì để hoàn tác cả việc tạo lộ trình trong giao dịch đang mở?', 'ROLLBACK', 'COMMIT', 'GRANT', 'ROLLBACK hủy các thay đổi chưa được xác nhận của giao dịch.'],
+    ['Tính chất nào của ACID liên quan tới việc các giao dịch chạy đồng thời?', 'Isolation', 'Atomicity', 'Durability', 'Isolation mô tả mức mà các giao dịch đồng thời tác động và nhìn thấy thay đổi của nhau.']
+  ],
+  20: [
+    ['Tổ hợp nào đúng cho dữ liệu địa điểm và ranh giới xã?', 'poi là Point 3405, ranh_xa là MultiPolygon 3405', 'poi là MultiPolygon 4326, ranh_xa là Point 3405', 'poi và ranh_xa cùng LineString', 'Điểm đến và ranh giới có loại hình học khác nhau. Dự án chuẩn hóa cả hai về SRID 3405.'],
+    ['Chỉ mục GIN với pg_trgm được tạo trên trường nào trong migration V003?', 'poi.ten_khong_dau', 'poi.geom', 'ways.target', 'Cột tên hạ chữ và bỏ dấu phục vụ tìm theo chuỗi. Truy vấn hình học dùng chỉ mục thích hợp khác.'],
+    ['Giá trị nào trong place_owner xác nhận quan hệ chủ quản đã được cấp quyền?', 'status = approved', 'status = pending', 'status = rejected', 'Máy chủ kiểm tra liên kết đã duyệt giữa tài khoản và đúng địa điểm.'],
+    ['Trong itinerary_item, cột nào cùng itinerary_id tạo khóa chính?', 'position', 'ten', 'rating', 'Một số thứ tự chỉ được dùng một lần trong cùng một hành trình.'],
+    ['Bảng nào lưu các đánh giá 1 đến 5 gắn với tài khoản và POI?', 'review', 'poi_photo', 'place_owner', 'review có rating và cặp mã người – điểm. poi_photo dùng cho ảnh, place_owner cho quyền quản lý.'],
+    ['Muốn giữ tọa độ vị trí POI và chi phí đoạn đường, nên đọc lần lượt từ đâu?', 'poi.geom và các cột cost/cost_time trong ways', 'ranh_xa.geom và rating trong review', 'app_user.username và favorite.created_at', 'Cột hình học của poi cho biết vị trí. Chi phí tuyến nằm trong đồ thị ways.']
+  ],
+  21: [
+    ['Khi đặt vị trí xuất phát tùy ý, thao tác tiếp theo sau “Chọn trên bản đồ” là gì?', 'Bấm vị trí muốn xuất phát trên bản đồ', 'Bấm Tạm dừng trên bảng kết quả', 'Mở phần kiểm duyệt', 'Máy khách chuyển sang chế độ chọn điểm để nhận vị trí ghim.'],
+    ['Số điểm dừng người dùng cần chọn trong yêu cầu hợp lệ tới /v1/route là bao nhiêu?', 'Từ 1 đến 12, khác nhau và khác điểm xuất phát dạng POI', 'Từ 0 đến 50 và được lặp mã', 'Đúng 12, gồm cả điểm bắt đầu', 'Dịch vụ xác thực giới hạn điểm dừng và kiểm tra trùng lặp.'],
+    ['Bấm Tạm dừng khi xe đang chạy mô phỏng có tác dụng gì?', 'Dừng phát tại vị trí hiện tại và giữ tuyến', 'Xóa tuyến, quay lại bảng nhập điểm', 'Yêu cầu máy chủ tối ưu lại', 'Tạm dừng chỉ điều khiển diễn tiến hiển thị ở máy khách.'],
+    ['Nút “Lưu” trên bảng kết quả mô phỏng mở hộp thoại nào?', 'Chọn vị trí xuất tệp lịch trình .txt', 'Chọn bảng PostgreSQL để tạo mới', 'Gửi ảnh lên Khoảnh khắc', 'TripResultPanel xuất tệp văn bản gồm thông tin từng chặng.'],
+    ['Thanh kết quả đang có tuyến. Bấm “Dừng lại” sẽ thấy gì?', 'Dọn tuyến và mở lại bảng Lộ trình đã đặt lại', 'Mở Hồ sơ để đổi tên người dùng', 'Đăng tuyến lên bản tin', 'MainForm dọn tuyến trên bản đồ, đặt lại bảng và chuyển lại luồng lập tuyến.'],
+    ['Người dùng đã mở thẻ một điểm. Để thêm điểm làm điểm dừng, nên bấm gì?', 'Thêm vào lộ trình', 'Tạm dừng', 'Báo cáo bài viết', 'Thêm vào lộ trình đưa POI vào danh sách điểm dừng trước khi tính tuyến.']
+  ]
+};
+
+const projectOral = {
+  1: [
+    ['Nhập điểm WGS 84 vào poi.geom như thế nào để đo đúng?', 'Tạo Point theo thứ tự kinh độ, vĩ độ, khai báo 4326, chuyển tọa độ sang 3405 rồi kiểm tra phạm vi và kiểu cột.', 'Nếu dùng ST_SetSRID 3405 cho độ GPS?', 'Chỉ thay nhãn, nên tọa độ vẫn là độ nhưng bị diễn giải như mét.']
+  ],
+  2: [
+    ['Phân vai PostGIS, pgRouting và MapWinGIS khi người dùng bấm Tìm đường.', 'PostGIS hỗ trợ hình học, hệ đo và gắn điểm vào mạng. pgRouting xử lý đường đi và chi phí trên đồ thị. MapWinGIS vẽ kết quả ở máy khách.', 'Held–Karp nằm ở tầng nào?', 'RouteOptimizer bằng C# phía API chọn thứ tự điểm dừng dựa trên ma trận.'],
+    ['Tại sao giao diện WinForms có thể xem bản đồ nền khi thiếu API?', 'Gói lớp nền đã có cục bộ. MapWinGIS đọc và vẽ được dữ liệu này. Các tính năng lấy dữ liệu hoặc tính toán qua API phụ thuộc máy chủ.', 'Công cụ nào hỗ trợ đọc shapefile?', 'GDAL/OGR đi kèm MapWinGIS trong máy khách.']
+  ],
+  3: [
+    ['Đọc một cạnh ways có source 17, target 20 và reverse_cost âm.', 'Cạnh nối từ nút 17 tới nút 20 theo chiều xuôi. Chiều ngược của cạnh bị loại khỏi đồ thị. Muốn đi 20 tới 17 có thể phải qua cạnh khác.', 'Vì sao chi phí âm đó không phá điều kiện của Dijkstra?', 'Đó là ký hiệu cấm chiều. Thuật toán xét cạnh và hướng có trọng số hợp lệ.'],
+    ['Dữ liệu đường bị đứt một nút giao sẽ ảnh hưởng gì?', 'Đồ thị thiếu liên kết nên tuyến có thể đi vòng hoặc báo không tìm được. Cần kiểm tra nút, cạnh, chiều và lớp đường đúng phạm vi.', 'Hình đường nhìn giao nhau có đủ bằng chứng không?', 'Cần quan hệ topo và quy tắc đi thực tế, ví dụ cầu vượt có thể giao trong hình chiếu.']
+  ],
+  4: [
+    ['Tại sao Ma trận chi phí khác khoảng cách thẳng và có thể bất đối xứng?', 'Chi phí cộng trên các cạnh đi được, phụ thuộc chiều và vận tốc. Mạng đường một chiều làm chi phí từ A tới B và B tới A có thể khác.', 'Nếu API trả tổng giây, ngưỡng và so sánh của Held–Karp dùng đơn vị nào?', 'Dùng giây nhất quán trong ma trận thời gian.']
+  ],
+  7: [
+    ['Chọn ST_Within hay ST_Covers để gán một điểm nằm đúng biên xã?', 'ST_Covers(vùng, điểm) tính biên. ST_Within(điểm, vùng) với điểm nằm đúng biên sẽ sai. Nếu hai vùng cùng phủ biên phải có quy tắc gán.', 'Khi cần lấy hình học phần giao giữa đường và xã?', 'ST_Intersection trả hình học phần giao.']
+  ],
+  8: [
+    ['Phân biệt khóa ghép và hai ràng buộc UNIQUE độc lập trên favorite.', 'Khóa ghép yêu cầu cặp user_id, poi_id duy nhất. UNIQUE trên từng cột sẽ làm một người có tối đa một địa điểm yêu thích và một điểm có tối đa một người yêu thích.', 'Hai cột vẫn cần tham chiếu gì?', 'Mỗi cột dùng khóa ngoại tới tài khoản hoặc POI tương ứng.'],
+    ['Tại sao có CHECK và NOT NULL cùng một cột rating?', 'CHECK giới hạn 1–5. NOT NULL buộc có điểm. Hai ràng buộc xử lý hai trường hợp khác nhau.', 'DEFAULT có bảo đảm hợp lệ không?', 'DEFAULT chỉ điền giá trị khi bỏ qua cột. Vẫn cần ràng buộc cho giá trị nhận vào.']
+  ],
+  9: [
+    ['Lập chỉ mục GIN và GiST trong dự án phục vụ hai câu hỏi nào?', 'GIN trigram hỗ trợ tìm tên gần đúng hoặc theo chuỗi với ten_khong_dau. GiST trên geom hỗ trợ lọc theo vị trí.', 'Tạo chỉ mục có bảo đảm mọi truy vấn nhanh hơn?', 'Bộ lập kế hoạch chọn phương án phù hợp từng truy vấn. Chỉ mục cũng có chi phí lưu trữ và cập nhật.']
+  ],
+  10: [
+    ['Người dùng vừa kéo bản đồ sang khu vực mới. Vì sao danh sách Khám phá đổi?', 'Khám phá phụ thuộc vùng đang xem. Khi bản đồ dừng thay đổi, máy khách làm mới danh sách điểm trong khung nhìn.', 'Chọn một điểm trong danh sách thì kiểm tra gì?', 'Điểm được nhận dạng và thẻ địa điểm được mở tương ứng.'],
+    ['Em sẽ tìm một địa điểm khi không nhớ chính xác dấu tiếng Việt thế nào?', 'Nhập phần tên không dấu, xem danh sách kết quả, có thể dùng bộ lọc nhóm rồi chọn mục. Nguồn tìm kiếm máy chủ có tên chuẩn hóa.', 'Tại sao không chọn ngay kết quả ở hàng đầu?', 'Có thể có tên gần giống. Đối chiếu tên, nhóm, vị trí và thẻ thuộc tính.']
+  ],
+  11: [
+    ['Mô tả xử lý khi du khách báo địa điểm chuyển vị trí.', 'Đăng nhập, mở thẻ, chọn báo sai và gửi lý do. Máy chủ ghi report. Quản trị viên xem xét, cập nhật dữ liệu khi xác minh và xử lý trạng thái.', 'Khác với gửi yêu cầu chủ quản ra sao?', 'Báo sai là phản ánh. Chủ quản có quan hệ đã duyệt với đúng địa điểm để đề nghị sửa các trường được phép.'],
+    ['Chủ quản có thể làm gì với đánh giá của người khác tại điểm mình quản lý?', 'Đọc và trả lời đánh giá trong phạm vi quyền. Phản hồi hiển thị cùng đánh giá theo luồng máy chủ.', 'Ai kiểm duyệt đánh giá?', 'Quản trị viên có công cụ kiểm duyệt và theo dõi xử lý.']
+  ],
+  12: [
+    ['Khi Trợ lý đang ngoại tuyến hoặc chưa bật, giải thích giao diện trạng thái đó.', 'Máy khách hiển thị cẩm nang tĩnh. Khi dịch vụ hoạt động, API điều phối công cụ và nhà cung cấp để trả câu trả lời có dữ liệu.', 'Thời tiết dựa vào thành phần nào?', 'Dự án dùng Open-Meteo cho thông tin thời tiết.'],
+    ['Đăng bài kèm ảnh trong Khoảnh khắc rồi thấy báo chờ duyệt. Cần trình bày gì?', 'Đăng nhập và chọn Chia sẻ khoảnh khắc. Máy chủ nhận dữ liệu, kiểm tra điều kiện và trả pending. Người quản trị xử lý hàng chờ; kết quả công khai xem lại sau khi duyệt.', 'Nếu mục Khoảnh khắc tắt ngay từ đầu?', 'Cần xác nhận cấu hình và khả năng truy cập dịch vụ. Cấu hình mặc định trong kho mã tắt tính năng.']
+  ],
+  13: [
+    ['Tại sao COUNT(*) có thể đếm 1 ở địa điểm không có ảnh sau LEFT JOIN?', 'Phép nối giữ một dòng của bảng trái với mọi cột phía ảnh là NULL. COUNT(*) đếm dòng, COUNT(photo.id) bỏ qua NULL.', 'Ảnh có trạng thái thì lọc ở đâu để vẫn giữ địa điểm?', 'Đưa điều kiện ảnh phù hợp vào ON của LEFT JOIN.']
+  ],
+  16: [
+    ['Giải thích vai trò bản kê và kiểm tra băm khi tải bản đồ lần đầu.', 'API trả bản kê tên, kích thước và SHA-256. Máy khách tải gói từ máy chủ, đối chiếu dữ liệu và lưu lớp để MapWinGIS đọc.', 'Nếu dùng lại dữ liệu đã có thì kiểm tra gì?', 'Đối chiếu phiên bản gói trước khi quyết định cập nhật.'],
+    ['Dự án lưu thông tin xác thực với BCrypt, JWT và mã làm mới để làm gì?', 'BCrypt băm và kiểm tra mật khẩu. JWT được API kiểm tra trong yêu cầu đã đăng nhập. Mã làm mới dùng để lấy mã truy cập mới theo chính sách.', 'Ai kiểm tra quyền với địa điểm?', 'API đối chiếu vai trò và phạm vi dữ liệu ở máy chủ.']
+  ],
+  17: [
+    ['Nêu các bước chứng minh chức năng tự chọn thứ tự phát huy tác dụng.', 'Chọn cùng tập điểm và điểm bắt đầu, thử giữ thứ tự và tối ưu. Đọc thứ tự và tổng thời gian ước tính, so sánh trên cùng mạng và chi phí.', 'Mô phỏng x8 có làm số giây trả từ API giảm?', 'x8 là tốc độ phát trên máy khách. Tổng chi phí tuyến vẫn theo kết quả định tuyến.']
+  ],
+  18: [
+    ['Giải thích bất thường cập nhật khi cùng tên địa điểm lặp trong nhiều dòng yêu thích.', 'Nếu đổi một dòng và bỏ sót dòng khác, các nơi hiển thị có tên khác nhau. Chuẩn hóa giữ tên tại poi, các dòng favorite chỉ tham chiếu mã.', 'Để hiển thị lại tên thì dựa vào phép nào?', 'JOIN theo poi_id và khóa chính poi.id.']
+  ],
+  19: [
+    ['Cách phân biệt điều kiện WHERE và HAVING trong thống kê địa điểm.', 'WHERE giúp chọn nhóm hoặc trạng thái từng điểm trước khi tổng hợp. HAVING áp dụng điều kiện trên nhóm, chẳng hạn nhóm có COUNT từ ba trở lên.', 'Muốn hiển thị giảm dần số điểm?', 'ORDER BY theo số lượng giảm dần.']
+  ],
+  20: [
+    ['Mô tả ba bảng tham gia quan hệ yêu thích.', 'app_user có mã người dùng, poi có mã địa điểm, favorite giữ cặp hai khóa ngoại. Khóa ghép ngăn lưu trùng cùng một cặp.', 'Muốn lấy tên điểm trong danh sách yêu thích?', 'Chọn favorite theo tài khoản rồi JOIN poi theo poi_id.']
+  ],
+  21: [
+    ['Hãy giải thích lý do chọn “Dừng lại” khi đã xem xong một tuyến.', 'Nút này dọn bản đồ và đặt lại bảng lập tuyến để chuẩn bị thao tác mới. Khi chỉ muốn xem xe tạm ngừng, dùng Tạm dừng.', 'Thử đổi x1 sang x4 để quan sát gì?', 'Tốc độ diễn tiến của xe mô phỏng trên cùng hình học và các chặng.']
+  ]
+};
+
+for (const [i, questions] of Object.entries(projectQuiz)) quiz[i].push(...questions);
+for (const [i, questions] of Object.entries(projectOral)) topics[i].q.push(...questions);
+
+
+// essay-bank.js
+// Each rubric item carries a point value, an explanation and groups of equivalent phrases.
+function criterion(points, label, model, cues, mistakes = []) {
+  return { points, label, model, cues: cues.map(group => group.split('|')), mistakes };
+}
+
+function essay(id, i, title, prompt, rubric) {
+  return { id, i, title, prompt, rubric, type: 'essay' };
+}
+
+const essayQuestions = [
+  essay('database-dbms', 18, 'CSDL, hệ quản trị và ứng dụng',
+    'Dùng ví dụ Huế Travel để phân biệt cơ sở dữ liệu, hệ quản trị cơ sở dữ liệu, lược đồ và ứng dụng người dùng. Mỗi khái niệm nêu một ví dụ cụ thể.', [
+      criterion(2, 'Cơ sở dữ liệu', 'Cơ sở dữ liệu là tập dữ liệu được tổ chức, ví dụ các bản ghi địa điểm, tài khoản và hành trình.', ['tập dữ liệu|tập hợp dữ liệu|tập các bản ghi', 'tổ chức|lưu trữ', 'địa điểm|poi|tài khoản|hành trình']),
+      criterion(3, 'Hệ quản trị CSDL', 'PostgreSQL là hệ quản trị thực hiện lưu trữ, truy vấn và kiểm soát dữ liệu.', ['postgresql|postgres', 'hệ quản trị|dbms|hqt csdl|hqtcsdl', 'truy vấn|quản lý|cập nhật']),
+      criterion(3, 'Lược đồ', 'Lược đồ định nghĩa bảng, cột, kiểu dữ liệu và ràng buộc, ví dụ poi.id là khóa chính.', ['lược đồ|schema', 'kiểu dữ liệu|cấu trúc|ràng buộc', 'poi id|khóa chính|kiểu point|3405']),
+      criterion(2, 'Ứng dụng', 'Ứng dụng WinForms tiếp nhận thao tác của người dùng và gọi API để lấy dữ liệu hiển thị.', ['winforms|windows forms|máy khách', 'gọi api|gửi yêu cầu|qua api', 'hiển thị|thao tác|giao diện'])
+    ]),
+  essay('favorite-keys', 8, 'Khóa trong bảng yêu thích',
+    'Thiết kế quan hệ yêu thích giữa tài khoản và địa điểm. Nêu loại quan hệ, bảng trung gian, khóa chính và các khóa ngoại. Giải thích chính xác một lượt trùng bị ngăn ra sao.', [
+      criterion(2, 'Quan hệ nhiều–nhiều', 'Tài khoản và địa điểm có quan hệ nhiều–nhiều vì một người thích nhiều điểm và một điểm được nhiều người thích.', ['nhiều nhiều|n n|m n', 'tài khoản|người dùng', 'địa điểm|poi']),
+      criterion(2, 'Bảng trung gian', 'Bảng trung gian favorite có user_id và poi_id để lưu từng lượt yêu thích.', ['favorite|yêu thích', 'bảng trung gian|bảng nối|bảng liên kết', 'user id|mã tài khoản|mã người dùng']),
+      criterion(3, 'Khóa ngoại', 'Hai khóa ngoại trỏ user_id về app_user và poi_id về poi, bảo đảm mã tham chiếu tồn tại.', ['khóa ngoại|foreign key|fk|tham chiếu', 'app user|bảng tài khoản|bảng người dùng', 'poi id|bảng poi|mã địa điểm']),
+      criterion(3, 'Khóa ghép và chống trùng', 'Khóa chính ghép (user_id, poi_id) làm mỗi cặp duy nhất, ngăn cùng một tài khoản thêm lại cùng một điểm.', ['khóa chính ghép|primary key|khóa ghép|unique', 'cặp|user id poi id|hai mã', 'duy nhất|trùng|một lần'])
+    ]),
+  essay('normalize-favorite', 18, 'Chuẩn hóa bảng yêu thích',
+    'Cho YeuThich(user_id, poi_id, ten_diem, ngay_luu) có khóa ghép (user_id, poi_id). Vì sao lưu ten_diem ở đây có thể gây sai khi đổi tên? Hãy chỉ ra phụ thuộc và cách tách, rồi nêu cách lấy lại tên.', [
+      criterion(3, 'Phụ thuộc bộ phận', 'ten_diem chỉ phụ thuộc poi_id, là một phần của khóa ghép (user_id, poi_id).', ['ten diem|tên địa điểm|tên điểm', 'phụ thuộc|quyết định', 'một phần|bộ phận|chỉ phụ thuộc poi id|chỉ phụ thuộc vào poi id']),
+      criterion(2, 'Bất thường cập nhật', 'Tên điểm lặp ở nhiều dòng yêu thích. Đổi tên riêng một dòng dễ khiến các bản sao không đồng nhất.', ['tên điểm|tên địa điểm|tên', 'lặp|trùng lặp|bản sao', 'đổi tên|cập nhật|không đồng nhất|không nhất quán']),
+      criterion(3, 'Tách bảng', 'Lưu tên ở bảng poi. Giữ cặp mã và ngày lưu ở favorite để biểu diễn lượt yêu thích.', ['poi|bảng điểm|bảng địa điểm', 'favorite|bảng yêu thích', 'ngày lưu|ngay luu|thời điểm lưu']),
+      criterion(2, 'Lấy lại tên', 'JOIN favorite với poi qua poi_id và poi.id để lấy tên lúc hiển thị.', ['join|phép nối|nối bảng', 'poi id|mã địa điểm', 'tên|ten diem|hiển thị'])
+    ]),
+  essay('rating-rules', 8, 'Ràng buộc cho bảng đánh giá',
+    'Thiết kế các ràng buộc dữ liệu để một tài khoản chỉ đánh giá một lần trên mỗi điểm, điểm số bắt buộc từ 1 đến 5 và đánh giá tham chiếu đúng tài khoản lẫn địa điểm. DEFAULT có vai trò gì?', [
+      criterion(3, 'Giới hạn một đánh giá', 'UNIQUE(user_id, poi_id) giới hạn mỗi cặp tài khoản và địa điểm có tối đa một đánh giá.', ['unique|duy nhất|khóa ghép', 'user id|tài khoản|người dùng', 'poi id|địa điểm|mã điểm']),
+      criterion(3, 'Miền giá trị và tính bắt buộc', 'Kết hợp NOT NULL cho cột rating và CHECK(rating BETWEEN 1 AND 5) để bắt buộc có điểm trong miền.', ['not null|bắt buộc', 'check|kiểm tra miền', '1 and 5|1 đến 5|1 tới 5|1 5']),
+      criterion(2, 'Toàn vẹn tham chiếu', 'FOREIGN KEY của mã tài khoản và mã địa điểm bảo đảm tham chiếu tới các bản ghi tương ứng.', ['foreign key|khóa ngoại|tham chiếu', 'mã tài khoản|user id|app user', 'mã địa điểm|poi id|poi']),
+      criterion(2, 'Giá trị mặc định', 'DEFAULT điền giá trị mặc định khi không truyền cột trong INSERT, ví dụ status mặc định visible.', ['default|mặc định', 'insert|thêm|tạo', 'status|visible|bỏ qua cột|không truyền cột'])
+    ]),
+  essay('left-join-reviews', 19, 'Thống kê nơi chưa có đánh giá',
+    'Viết SQL hoặc mô tả truy vấn lấy mọi địa điểm chưa bị xóa cùng số đánh giá visible, kể cả điểm chưa có đánh giá. Giải thích vì sao COUNT(*) có thể đếm sai.', [
+      criterion(3, 'Giữ phía địa điểm', 'Dùng LEFT JOIN từ poi đến review theo poi.id = review.poi_id để giữ cả điểm chưa có dòng đánh giá tương ứng.', ['left join|nối trái', 'poi', 'review|đánh giá']),
+      criterion(2, 'Lọc đúng vị trí', 'Đưa điều kiện review.status = visible vào ON, rồi lọc poi.deleted_at IS NULL ở WHERE.', ['visible|hiển thị', 'on|điều kiện nối', 'deleted at|chưa bị xóa|chưa xóa']),
+      criterion(3, 'Nhóm và đếm', 'GROUP BY mã địa điểm rồi COUNT(review.id) để đếm mã đánh giá khác NULL.', ['group by|nhóm theo', 'count review id|count r id|đếm mã đánh giá', 'mã địa điểm|poi id|p id|null']),
+      criterion(2, 'Giải thích COUNT(*)', 'COUNT(*) vẫn đếm dòng được LEFT JOIN giữ lại dù phía review có NULL. COUNT(review.id) cho 0 trong trường hợp đó.', ['count|đếm dòng', 'null|không có đánh giá', 'dòng|left join'])
+    ]),
+  essay('acid-itinerary', 19, 'Giao dịch khi lưu lộ trình',
+    'Lưu hành trình gồm một dòng itinerary và ba dòng itinerary_item. Nếu ghi dòng cuối vi phạm khóa ngoại, hãy giải thích cách dùng giao dịch và vai trò của Atomicity, Consistency trong tình huống.', [
+      criterion(3, 'Nhóm thao tác ghi', 'Mở một giao dịch để tạo itinerary rồi ghi tất cả itinerary_item trong cùng giao dịch.', ['giao dịch|transaction|begin', 'itinerary|hành trình', 'itinerary item|mục hành trình|điểm dừng']),
+      criterion(3, 'Xác nhận hoặc hoàn tác', 'COMMIT khi mọi bước hợp lệ. Khi một dòng vi phạm khóa ngoại thì ROLLBACK toàn bộ thao tác ghi.', ['commit|xác nhận', 'rollback|hoàn tác', 'khóa ngoại|vi phạm|lỗi']),
+      criterion(2, 'Atomicity', 'Atomicity là tính nguyên tử, các thay đổi của giao dịch được ghi toàn bộ hoặc cùng bị hoàn tác.', ['atomicity|nguyên tử', 'toàn bộ|cùng', 'hoàn tác|rollback|xác nhận']),
+      criterion(2, 'Consistency', 'Consistency giữ dữ liệu tuân thủ các ràng buộc như mỗi poi_id phải tham chiếu POI tồn tại.', ['consistency|nhất quán', 'ràng buộc|quy tắc|tham chiếu', 'poi id|tồn tại|khóa ngoại'])
+    ]),
+  essay('group-by-district', 13, 'Đếm địa điểm theo phường',
+    'Hãy mô tả truy vấn thống kê số địa điểm theo xã/phường, kể cả xã/phường có 0 điểm. Nếu một điểm nằm đúng biên chung của hai vùng, cần xử lý thế nào?', [
+      criterion(2, 'Chuẩn bị hình học', 'Dùng poi.geom dạng Point và ranh_xa.geom dạng MultiPolygon có cùng SRID 3405.', ['poi|point', 'ranh xa|multipolygon|ranh giới', '3405|cùng srid|cùng hệ']),
+      criterion(3, 'Phép nối không gian', 'LEFT JOIN từ ranh_xa sang poi với ST_Covers trên vùng và điểm để giữ cả xã chưa có điểm.', ['left join|nối trái', 'st covers|st coveredby|quan hệ bao phủ', 'ranh xa|xã|phường|vùng']),
+      criterion(3, 'Nhóm và đếm cột bảng con', 'GROUP BY ma_xa và COUNT(poi.id) để xã/phường không có điểm nhận giá trị 0.', ['group by|nhóm theo', 'ma xa|mã xã|mã phường', 'count poi id|count p id|đếm mã điểm|đếm mã địa điểm']),
+      criterion(2, 'Quy tắc điểm trên biên', 'Điểm trên biên chung có thể khớp hai vùng. Áp dụng quy tắc gán duy nhất hoặc báo rõ cách đếm.', ['biên|ranh giới chung', 'hai vùng|hai xã|hai phường|đếm đôi|đếm trùng', 'quy tắc|gán duy nhất|quy ước'])
+    ]),
+  essay('geometry-schema', 15, 'Kiểu hình học trong lược đồ',
+    'Chọn kiểu hình học cho vị trí địa điểm, đoạn đường và địa giới nhiều phần. Giải thích ràng buộc geometry(Point, 3405) và một cách phát hiện bản ghi sai vị trí.', [
+      criterion(2, 'Điểm đến', 'Địa điểm biểu diễn bằng Point, là một vị trí có tọa độ.', ['địa điểm|poi', 'point|dạng điểm', 'vị trí|tọa độ']),
+      criterion(2, 'Đường', 'Đoạn đường dùng LineString vì đường là dãy đỉnh có thứ tự.', ['đường|ways', 'linestring|dạng đường', 'đỉnh|tuyến|đoạn']),
+      criterion(3, 'Địa giới nhiều phần', 'Một địa giới có nhiều phần tách rời dùng MultiPolygon để giữ các vùng trong cùng đối tượng.', ['địa giới|ranh giới|ranh xa', 'multipolygon|đa vùng', 'nhiều phần|tách rời|nhiều vùng']),
+      criterion(3, 'Ràng buộc và kiểm tra', 'geometry(Point, 3405) ràng buộc điểm theo SRID 3405. Đối chiếu vị trí mẫu với dữ liệu tham chiếu sau khi chuyển hệ.', ['3405', 'kiểu|srid|hệ tọa độ', 'đối chiếu|tham chiếu|vị trí mẫu'])
+    ]),
+  essay('crs-distance', 1, 'Bán kính 500 mét',
+    'Máy khách gửi tâm GPS WGS 84. Cột poi.geom là geometry(Point, 3405). Trình bày các bước lọc trong bán kính 500 m và giải thích đơn vị của geometry 4326 và geography.', [
+      criterion(3, 'Đầu vào WGS 84', 'Tạo Point từ kinh độ và vĩ độ theo thứ tự x/y, rồi gán SRID 4326 đúng với hệ gốc.', ['4326|wgs 84|wgs84', 'kinh độ|longitude|lon', 'vĩ độ|latitude|lat']),
+      criterion(3, 'Đổi hệ tâm', 'Dùng ST_Transform đổi tâm sang 3405 để cùng hệ tọa độ mét với cột poi.geom.', ['st transform|chuyển hệ|đổi hệ', '3405|vn 2000', 'mét|cùng hệ|cùng srid']),
+      criterion(2, 'Lọc theo bán kính', 'Dùng ST_DWithin với hai geometry cùng hệ và ngưỡng 500, tức 500 mét trong EPSG:3405.', ['st dwithin|trong bán kính', '500', 'mét|3405']),
+      criterion(2, 'Diễn giải đơn vị', 'geometry 4326 đo phẳng theo độ. geography WGS 84 đo trắc địa và trả mét.', ['geometry 4326|geometry epsg 4326|4326', 'theo độ|đơn vị độ|độ góc', 'geography|trắc địa'], ['geometry 4326 trả mét', 'geometry 4326 có đơn vị mét'])
+    ]),
+  essay('within-covers', 7, 'Điểm trên biên và đoạn đường trong vùng',
+    'Giải thích ST_Covers và ST_Within cho điểm ở biên phường. Trình bày cách lấy chiều dài phần đường bên trong phường và quy tắc khi hai phường dùng chung biên.', [
+      criterion(3, 'Tính cả đường biên', 'ST_Covers(vùng, điểm) trả đúng với điểm trên biên, vì phần biên thuộc phạm vi được bao phủ.', ['st covers|covers', 'vùng|phường|ranh giới', 'biên|ranh']),
+      criterion(2, 'Điểm trong vùng', 'ST_Within(điểm, vùng) trả false cho điểm chỉ nằm trên biên. Chuẩn hóa hệ trước khi xét quan hệ.', ['st within|within', 'điểm|point', 'false|sai|biên']),
+      criterion(3, 'Lấy phần giao rồi đo', 'Dùng ST_Intersection lấy hình học phần đường giao vùng, rồi ST_Length trên kết quả theo hệ mét.', ['st intersection|intersection', 'đường|đoạn', 'st length|chiều dài']),
+      criterion(2, 'Trùng vùng', 'Điểm trên biên chung có thể khớp cả hai phường. Muốn gán một phường cần quy tắc xử lý trùng.', ['biên chung|ranh giới chung', 'hai phường|hai vùng|trùng', 'quy tắc|gán một|quy ước'])
+    ]),
+  essay('index-text-spatial', 9, 'Tìm theo tên và theo vị trí',
+    'Ứng dụng vừa cần tìm “dai noi”, vừa cần lấy điểm gần tâm bản đồ. Nêu cách tìm tên, loại chỉ mục trên tên và hình học, rồi giải thích vì sao còn phải kiểm tra điều kiện không gian.', [
+      criterion(3, 'Chuẩn hóa tên', 'Tìm theo cột ten_khong_dau sinh từ tên được hạ chữ và bỏ dấu.', ['ten khong dau|tên không dấu', 'bỏ dấu|unaccent', 'hạ chữ|lower|chữ thường']),
+      criterion(2, 'Chỉ mục cho tên', 'GIN với pg_trgm trên ten_khong_dau hỗ trợ truy vấn so khớp chuỗi.', ['gin', 'pg trgm|trigram', 'tên|ten khong dau|chuỗi']),
+      criterion(3, 'Chỉ mục cho hình học', 'GiST trên geom giúp thu hẹp ứng viên khi dùng ST_DWithin với tâm cùng SRID.', ['gist', 'geom|hình học', 'st dwithin|bán kính|khoảng cách']),
+      criterion(2, 'Kiểm tra chính xác', 'Hộp bao dùng để lọc ứng viên. Phép toán hình học kiểm tra lại khoảng cách hoặc quan hệ thực.', ['hộp bao|bounding box', 'ứng viên|lọc', 'hình học|kiểm tra lại|chính xác'])
+    ]),
+  essay('raster-dem', 6, 'Vector và raster',
+    'So sánh vector và raster bằng ví dụ mạng đường và cao độ. Nếu cần lấy cao độ dọc tuyến, em cần kiểm tra điều gì trước khi lấy mẫu?', [
+      criterion(2, 'Đối tượng vector', 'Vector lưu điểm, đường hoặc vùng và thuộc tính, ví dụ đoạn đường là LineString.', ['vector', 'đường|linestring', 'thuộc tính|đối tượng']),
+      criterion(2, 'Bề mặt raster', 'Raster lưu lưới ô. DEM gán một giá trị cao độ cho từng ô hợp lệ.', ['raster|lưới', 'ô|pixel', 'dem|cao độ']),
+      criterion(3, 'Thống nhất tọa độ', 'Trước khi lấy mẫu cao độ trên tuyến, đối chiếu cùng hệ tọa độ và phạm vi giao giữa raster và đường.', ['hệ tọa độ|crs|srid', 'phạm vi|vùng phủ|bao phủ', 'lấy mẫu|tuyến|đường']),
+      criterion(3, 'Đơn vị, độ phân giải và thiếu dữ liệu', 'Kiểm tra đơn vị cao độ, độ phân giải và ô NoData khi chọn phương án lấy mẫu.', ['đơn vị', 'độ phân giải|kích thước ô', 'nodata|thiếu dữ liệu'])
+    ]),
+  essay('load-verify-data', 14, 'Kiểm tra dữ liệu sau khi nhập',
+    'Nhận một lớp điểm và một lớp đường từ nguồn khác nhau để đưa vào Huế Travel. Trình bày quy trình kiểm tra hệ gốc, chuyển hệ và đối chiếu chất lượng sau khi nhập.', [
+      criterion(2, 'Hệ và nguồn', 'Đọc siêu dữ liệu nguồn, CRS và quy ước trục trước khi diễn giải tọa độ.', ['siêu dữ liệu|metadata|nguồn', 'crs|hệ tọa độ|srid', 'trục|tọa độ|kinh độ']),
+      criterion(3, 'Chuyển hệ', 'Khai báo đúng SRID nguồn và dùng ST_Transform để chuyển sang EPSG:3405.', ['srid nguồn|hệ gốc|hệ nguồn', 'st transform|chuyển hệ', '3405|vn 2000']),
+      criterion(3, 'Đối chiếu dữ liệu', 'So số lượng bản ghi, kiểu hình học và vị trí mẫu với lớp tham chiếu. Kiểm tra bản ghi trùng, rỗng hoặc sai cấu trúc.', ['số lượng|số bản ghi|đếm', 'kiểu hình học|rỗng|hợp lệ|st isvalid', 'tham chiếu|vị trí mẫu|đối chiếu vị trí']),
+      criterion(2, 'Kiểm tra mạng đường', 'Đường còn cần kiểm tra nút đầu cuối, chiều đi và khả năng liên thông trước định tuyến.', ['nút|source target|đầu cuối', 'chiều|một chiều', 'liên thông|định tuyến'])
+    ]),
+  essay('road-edges', 3, 'Chi phí và chiều của cạnh',
+    'Đoạn đường từ nút 17 đến 20 dài 600 m, tốc độ gán 36 km/h, reverse_cost = -1. Giải thích các cột, tính thời gian xuôi và mô tả cách tìm tuyến.', [
+      criterion(2, 'Nút đầu và cuối', 'source là nút 17, target là nút 20 của cạnh trong ways. ways_vertices giữ dữ liệu các nút.', ['source', 'target', 'ways|nút|17|20']),
+      criterion(2, 'Cấm chiều ngược', 'reverse_cost âm biểu thị cấm đi ngược trên cạnh. Muốn đi 20 tới 17 phải dùng các cạnh khác nếu có.', ['reverse cost|chi phí ngược', 'âm|1|cấm', 'đi ngược|chiều ngược|20 tới 17']),
+      criterion(3, 'Tính 60 giây', '36 km/h đổi thành 10 m/s. Chi phí thời gian xuôi bằng 600 chia 10, tức 60 giây.', ['10 m s|10 mét trên giây|10 m giây', '600', '60 giây|60 s']),
+      criterion(3, 'Tìm đường trên đồ thị', 'Dijkstra hoặc pgRouting tìm đường với tổng chi phí nhỏ nhất trên các cạnh và chiều được phép đi.', ['dijkstra|pgrouting', 'tổng chi phí|tổng thời gian|trọng số', 'nhỏ nhất|tối thiểu|rẻ nhất'])
+    ]),
+  essay('held-karp', 4, 'Ma trận chi phí và tối ưu thứ tự',
+    'Phân tích sự khác nhau giữa tính một tuyến đường và chọn thứ tự ghé nhiều điểm. Nêu dữ liệu đầu vào, thuật toán và kết quả của hai bước trong Huế Travel.', [
+      criterion(3, 'Chi phí giữa các điểm', 'pgRouting dùng đồ thị có trọng số để tính chi phí giữa các cặp nút, từ đó tạo ma trận thời gian.', ['pgrouting|dijkstra|pgr dijkstracostmatrix', 'cặp|mọi nút|giữa các điểm', 'ma trận|thời gian|chi phí']),
+      criterion(3, 'Thứ tự ghé', 'Held–Karp nhận ma trận chi phí và chọn thứ tự ghé toàn bộ điểm sao cho tổng chi phí nhỏ nhất trong hành trình mở.', ['held karp|heldkarp', 'thứ tự|trình tự', 'chi phí nhỏ nhất|tổng thời gian nhỏ nhất|tối thiểu|giảm tổng']),
+      criterion(2, 'Tính hình học từng chặng', 'Sau khi có thứ tự, máy chủ lấy tuyến từng chặng và máy khách vẽ bằng MapWinGIS.', ['từng chặng|hình học tuyến|route path', 'máy chủ|api|pgrouting', 'mapwingis|máy khách|vẽ']),
+      criterion(2, 'Khi tắt tối ưu', 'optimize=false giữ thứ tự điểm dừng đã chọn. API vẫn tính tuyến từng chặng theo thứ tự đó.', ['optimize false|tắt tối ưu|không tối ưu', 'giữ thứ tự|thứ tự người dùng|thứ tự ban đầu', 'tính tuyến|từng chặng|định tuyến'])
+    ]),
+  essay('validate-route', 5, 'Kiểm chứng kết quả tối ưu',
+    'Có bốn điểm dừng và điểm đầu cố định. Thiết kế một phép thử giữ thứ tự và một phép thử tối ưu. Nêu cách kiểm chứng thứ tự tối ưu và giới hạn của kết luận.', [
+      criterion(2, 'Giữ đầu vào', 'Giữ nguyên điểm xuất phát, tập bốn điểm dừng và mô hình chi phí khi so hai lượt.', ['điểm xuất phát|điểm đầu', 'điểm dừng|tập điểm', 'giữ nguyên|cùng|cố định']),
+      criterion(3, 'So hai chế độ', 'Tính một lượt giữ thứ tự và một lượt bật tối ưu, sau đó so tổng thời gian ước tính.', ['giữ thứ tự|optimize false', 'bật tối ưu|optimize true', 'tổng thời gian|tổng chi phí']),
+      criterion(3, 'Đối chiếu 24 hoán vị', 'Liệt kê 4! = 24 hoán vị, cộng chi phí theo ma trận và đối chiếu phương án nhỏ nhất.', ['24|4 giai thừa', 'hoán vị|thứ tự', 'ma trận|chi phí']),
+      criterion(2, 'Ý nghĩa và giới hạn', 'Kết quả khớp xác nhận phương án trên dữ liệu và giả định tính hiện tại. Kiểm tra thời gian ngoài thực địa cần đo thực tế.', ['mô hình|ma trận|giả định|dữ liệu', 'thực địa|thực tế', 'đo|đối chiếu|ước tính'])
+    ]),
+  essay('technology-flow', 2, 'Kiến trúc từ người dùng đến dữ liệu',
+    'Khi người dùng gõ tìm tên một địa điểm, mô tả đường đi của yêu cầu từ WinForms đến PostgreSQL rồi về bản đồ. Nêu tên và nhiệm vụ của tối thiểu bốn công nghệ.', [
+      criterion(2, 'C# và WinForms', 'WinForms viết bằng C# nhận thao tác nhập tên và hiển thị danh sách tìm được.', ['winforms|windows forms', 'c#|c sharp', 'nhập|giao diện|thao tác|hiển thị']),
+      criterion(3, 'Yêu cầu và máy chủ API', 'HttpClient gửi yêu cầu HTTP đến ASP.NET Core API. API kiểm tra đầu vào và xử lý truy vấn.', ['httpclient|http client|http', 'asp net core|api net|api', 'gửi yêu cầu|nhận yêu cầu|kiểm tra|xử lý']),
+      criterion(3, 'Đọc CSDL', 'API dùng Npgsql thực thi SQL tới PostgreSQL. PostGIS cung cấp hàm không gian khi lọc theo vị trí.', ['npgsql', 'sql|truy vấn', 'postgresql|postgres'], ['npgsql là ngôn ngữ', 'npgsql là hệ quản trị']),
+      criterion(2, 'Phản hồi', 'API trả JSON. Máy khách đọc kết quả, cập nhật danh sách và MapWinGIS vẽ vị trí đã chọn.', ['json', 'mapwingis', 'vẽ|hiển thị|vị trí'])
+    ]),
+  essay('api-auth', 16, 'Xác thực và quyền thao tác',
+    'Giải thích vai trò của BCrypt, JWT, kiểm tra quan hệ chủ quản và phản hồi 401. Lấy ví dụ người dùng đang ở chế độ Khách muốn mở danh sách yêu thích.', [
+      criterion(2, 'Mật khẩu', 'BCrypt dùng để băm mật khẩu khi lưu và kiểm tra mật khẩu lúc đăng nhập.', ['bcrypt', 'băm|hash', 'mật khẩu|password']),
+      criterion(2, 'Nhận dạng phiên', 'API kiểm tra JWT của yêu cầu để xác thực tài khoản và phiên truy cập.', ['jwt|token', 'xác thực|kiểm tra phiên|kiểm tra chữ ký', 'api|máy chủ']),
+      criterion(3, 'Kiểm tra đối tượng', 'Với thao tác chủ quản, máy chủ kiểm tra quan hệ place_owner approved cho đúng địa điểm.', ['place owner|chủ quản', 'approved|được duyệt|đã duyệt', 'đúng địa điểm|phạm vi|địa điểm đó']),
+      criterion(3, 'Phản hồi cho Khách', 'Khi Khách gọi phần yêu thích chưa có phiên xác thực, API trả 401 và giao diện yêu cầu đăng nhập.', ['khách|chưa đăng nhập', '401', 'yêu thích|đăng nhập'])
+    ]),
+  essay('basemap-deployment', 16, 'Gói bản đồ nền và khả năng ngoại tuyến',
+    'Trình bày việc tải, kiểm tra và sử dụng gói bản đồ nền. Caddy, API và MapWinGIS thực hiện bước nào? Vì sao một số thao tác vẫn cần máy chủ?', [
+      criterion(2, 'Gói dữ liệu nền', 'Gói dữ liệu nền chứa shapefile và bản kê thông tin tệp, phiên bản để máy khách tải và cập nhật.', ['shapefile|gói dữ liệu|gói bản đồ', 'bản kê|manifest', 'phiên bản|cập nhật']),
+      criterion(3, 'Chia vai trò cung cấp', 'API trả bản kê, Caddy phục vụ tệp gói tĩnh và chuyển tiếp yêu cầu API.', ['api', 'caddy', 'tệp tĩnh|gói tĩnh|chuyển tiếp|phục vụ gói']),
+      criterion(3, 'Kiểm tra và hiển thị', 'Máy khách đối chiếu SHA-256 rồi lưu lớp cục bộ để MapWinGIS vẽ bản đồ nền.', ['sha 256|sha256|giá trị băm|checksum', 'cục bộ|máy khách|lưu trên máy', 'mapwingis|vẽ bản đồ']),
+      criterion(2, 'Điều kiện tác vụ trực tuyến', 'Đăng nhập, dữ liệu cá nhân và tính tuyến qua API cần máy chủ có kết nối.', ['đăng nhập|xác thực|dữ liệu cá nhân', 'tính tuyến|tìm đường|định tuyến', 'máy chủ|kết nối|api'])
+    ]),
+  essay('database-itinerary', 20, 'Cấu trúc một hành trình đã lưu',
+    'Giải thích itinerary, itinerary_item và poi lưu gì, cách giữ thứ tự và cách kiểm tra dữ liệu đúng chủ tài khoản.', [
+      criterion(2, 'Thông tin chung', 'itinerary lưu mã hành trình, tên và user_id của chủ tài khoản.', ['itinerary|bảng hành trình', 'tên|name', 'user id|chủ tài khoản|chủ sở hữu']),
+      criterion(3, 'Các điểm theo thứ tự', 'itinerary_item lưu itinerary_id, position và poi_id. Khóa ghép itinerary_id, position xác định từng thứ tự.', ['itinerary item|bảng mục', 'position|thứ tự|vị trí', 'khóa ghép|khóa chính|primary key']),
+      criterion(2, 'Lấy chi tiết điểm', 'poi_id tham chiếu poi.id. JOIN lấy tên địa điểm, rồi ORDER BY position để khôi phục thứ tự.', ['poi id|mã địa điểm', 'join|tham chiếu|khóa ngoại', 'order by|thứ tự|position']),
+      criterion(3, 'Phạm vi tài khoản', 'API xác thực phiên và lọc hành trình theo user_id. Mở lại Hồ sơ để đối chiếu danh sách thuộc đúng người.', ['api|máy chủ', 'xác thực|kiểm tra quyền', 'user id|hồ sơ|đúng người|tài khoản'])
+    ]),
+  essay('discover-place', 10, 'Tìm và mở thông tin địa điểm',
+    'Trình bày thao tác tìm “dai noi”, chọn kết quả rồi xem giờ mở cửa và giá. Giải thích dữ liệu trên thẻ đến từ đâu và cách xác nhận chọn đúng điểm.', [
+      criterion(2, 'Tìm và chọn', 'Nhập dai noi vào ô tìm kiếm, lọc theo nhóm nếu cần và chọn mục Đại Nội trong kết quả.', ['dai noi|đại nội', 'tìm kiếm|nhập tên|ô tìm', 'chọn mục|chọn kết quả|danh sách|lọc']),
+      criterion(3, 'Mở điểm và thẻ', 'Máy khách định vị điểm trên bản đồ bằng MapWinGIS và mở thẻ thông tin địa điểm.', ['định vị|vị trí|phóng tới', 'mapwingis|bản đồ', 'thẻ thông tin|thẻ địa điểm|chi tiết']),
+      criterion(3, 'Thuộc tính lấy từ dữ liệu', 'Giờ mở cửa, giá vé và địa chỉ là thuộc tính của đúng bản ghi poi do máy chủ trả về khi trực tuyến.', ['giờ mở cửa|giờ mở', 'giá vé|giá', 'poi|api|máy chủ|bản ghi']),
+      criterion(2, 'Kiểm chứng', 'So mã hoặc tên, nhóm và vị trí với bản ghi chọn. Thuộc tính thiếu được ghi nhận là đang cập nhật.', ['mã|tên', 'nhóm|vị trí|đối chiếu', 'thiếu|đang cập nhật|trống'])
+    ]),
+  essay('free-start', 21, 'Lập tuyến từ một điểm ghim',
+    'Em đang xem bản đồ với tư cách Khách và muốn ghé ba điểm. Hãy mô tả từ lúc chọn điểm đầu tự do đến khi xem từng chặng. Nêu cách xử lý nếu vị trí xuất phát quá xa đường hoặc danh sách trùng.', [
+      criterion(2, 'Chọn đầu vào trên bản đồ', 'Mở Lộ trình, chọn “Chọn trên bản đồ”, ghim điểm đầu và thêm ba điểm dừng khác nhau.', ['chọn trên bản đồ|ghim', 'điểm đầu|điểm xuất phát|điểm bắt đầu', 'điểm dừng|điểm đến']),
+      criterion(3, 'Gửi yêu cầu và kiểm tra', 'Bấm Tìm đường. API nhận tọa độ cùng mã điểm dừng và từ chối danh sách trùng hoặc thiếu.', ['tìm đường|v1 route', 'api|máy chủ', 'tọa độ|mã điểm|trùng']),
+      criterion(3, 'Gắn mạng đường', 'Máy chủ gắn điểm đầu tự do vào mạng. Vượt 1.500 m được thông báo chọn gần đường hơn.', ['gắn|ghim|snap', '1 500|1500', 'xa đường|gần đường|mạng']),
+      criterion(2, 'Kết quả từng chặng', 'Xem hình tuyến, tổng quãng đường, thời gian và bấm vào từng chặng để phóng đến chặng.', ['chặng', 'quãng đường|thời gian', 'xem|phóng|vẽ'])
+    ]),
+  essay('simulation-save', 17, 'Mô phỏng và lưu hai kiểu',
+    'Giải thích các thao tác Tạm dừng, x8, Dừng lại, Lưu .txt và lưu theo tài khoản trên Huế Travel. Nêu điều gì thay đổi trên giao diện và dữ liệu nào được giữ.', [
+      criterion(2, 'Tạm dừng', 'Tạm dừng ngừng phát xe ở vị trí hiện tại và giữ tuyến để có thể chạy tiếp.', ['tạm dừng|pause', 'giữ tuyến|chạy tiếp|vị trí hiện tại', 'xe|mô phỏng']),
+      criterion(3, 'Hệ số phát', 'x8 tăng tốc trình diễn trên cùng tuyến. Thời gian ước tính vẫn lấy theo chi phí do máy chủ tính.', ['x8|x 8', 'trình diễn|tốc độ phát|mô phỏng', 'chi phí|ước tính|cùng tuyến']),
+      criterion(2, 'Dừng lại', 'Dừng lại xóa tuyến mô phỏng và đặt lại bảng Lộ trình để chọn đầu vào mới.', ['dừng lại', 'xóa tuyến|dọn tuyến|đặt lại', 'lộ trình|bảng|nhập lại']),
+      criterion(3, 'Hai nơi lưu', 'Nút Lưu ở bảng kết quả xuất tệp .txt cục bộ. Hồ sơ lưu hành trình theo tài khoản trên máy chủ.', ['txt|tệp văn bản', 'hồ sơ|tài khoản', 'máy chủ|cục bộ|trên máy'])
+    ]),
+  essay('place-ownership', 11, 'Từ gửi yêu cầu đến quyền chủ quản',
+    'Mô tả người dùng gửi yêu cầu nhận quản lý một địa điểm, cách trạng thái thay đổi, quyền của chủ quản sau duyệt và cách quản trị viên xử lý các đề nghị sửa.', [
+      criterion(2, 'Gửi và chờ duyệt', 'Tài khoản đăng nhập, gửi yêu cầu nhận quản lý điểm. place_owner ghi trạng thái pending.', ['đăng nhập|tài khoản', 'yêu cầu|xin quản lý', 'pending|chờ duyệt']),
+      criterion(3, 'Xét duyệt', 'Quản trị viên xác minh rồi duyệt hoặc từ chối. Quan hệ approved cấp phạm vi chủ quản đúng địa điểm.', ['quản trị viên|admin', 'approved|đã duyệt|cấp quyền', 'đúng địa điểm|phạm vi|địa điểm đó']),
+      criterion(3, 'Đề nghị sửa và ảnh', 'Chủ quản được phép gửi đề nghị sửa các trường và tải ảnh cho điểm đã duyệt. Đề nghị được chuyển vào hàng chờ duyệt.', ['chủ quản|owner', 'đề nghị sửa|chỉnh sửa|gửi sửa', 'hàng chờ|chờ duyệt|duyệt|tải ảnh']),
+      criterion(2, 'Kiểm chứng cập nhật', 'Quản trị viên duyệt. Sau đó mở lại thẻ địa điểm để đối chiếu thông tin và xem audit_log khi cần truy vết.', ['duyệt|phê duyệt', 'đối chiếu|mở lại|thông tin mới|thẻ', 'audit log|nhật ký|truy vết'])
+    ]),
+  essay('favorite-reporting', 11, 'Yêu thích, đánh giá và báo sai',
+    'Kể ba thao tác người dùng đã đăng nhập có thể làm trên thẻ địa điểm. Với mỗi thao tác, cho biết kết quả nào được ghi và nơi người dùng hoặc quản trị viên kiểm tra.', [
+      criterion(2, 'Yêu thích', 'Bấm Yêu thích, máy chủ thêm quan hệ favorite theo tài khoản và địa điểm. Kiểm tra lại trong Hồ sơ.', ['yêu thích|favorite', 'tài khoản|địa điểm', 'hồ sơ|danh sách|kiểm tra lại']),
+      criterion(3, 'Đánh giá', 'Gửi nhận xét và điểm từ 1 đến 5. Máy chủ lưu review cho cặp tài khoản và địa điểm, mỗi cặp một đánh giá.', ['đánh giá|review', '1 đến 5|1 5|điểm|sao', 'cặp|mỗi tài khoản|mỗi người|địa điểm']),
+      criterion(3, 'Báo sai', 'Chọn báo sai và lý do, hệ thống lưu report để quản trị viên xác minh và xử lý.', ['báo sai|phản ánh|report', 'lý do|vị trí sai|đóng cửa|nội dung', 'quản trị viên|admin|xử lý']),
+      criterion(2, 'Xác thực', 'Người dùng cần đăng nhập. Máy chủ dựa vào phiên để gắn dữ liệu ghi với đúng tài khoản.', ['đăng nhập|xác thực', 'máy chủ|api|phiên', 'đúng tài khoản|gắn tài khoản|người dùng'])
+    ]),
+  essay('travel-assistant', 12, 'Trợ lý trả lời có dữ liệu',
+    'Người dùng hỏi giờ mở cửa của Thiên Mụ và muốn gợi ý đường đi. Trình bày luồng Trợ lý, nguồn dữ liệu, cách mở kết quả trên bản đồ và trạng thái khi dịch vụ chưa bật.', [
+      criterion(2, 'Máy khách gửi câu hỏi', 'Khung Trợ lý nhận câu hỏi tiếng Việt và gửi đến API máy chủ.', ['trợ lý|chat', 'câu hỏi|tin nhắn', 'api|máy chủ']),
+      criterion(3, 'Giờ mở cửa và tuyến có căn cứ', 'Công cụ tra cứu địa điểm lấy giờ mở cửa từ POI. Công cụ định tuyến tính các chặng từ mạng đường.', ['giờ mở cửa|giờ mở', 'poi|tra cứu địa điểm|dữ liệu địa điểm', 'định tuyến|tính tuyến|mạng đường']),
+      criterion(3, 'Tầng điều phối và trả kết quả', 'Máy chủ điều phối công cụ và mô hình qua OpenCode API. Kết quả có thể bấm mở địa điểm hoặc tuyến trên bản đồ.', ['opencode|mô hình|nhà cung cấp', 'công cụ|điều phối|máy chủ', 'bản đồ|mở tuyến|mở địa điểm']),
+      criterion(2, 'Trạng thái chưa bật', 'Khi dịch vụ ngoại tuyến hoặc chưa bật, giao diện dùng cẩm nang tĩnh.', ['ngoại tuyến|chưa bật|không kết nối', 'cẩm nang|hướng dẫn tĩnh', 'giao diện|máy khách|hiển thị'])
+    ]),
+  essay('community-feed', 12, 'Đăng bài Khoảnh khắc',
+    'Trình bày cách đăng bài gắn với một địa điểm hoặc lộ trình. Giải thích hai phản hồi có thể thấy sau khi gửi và nghiệp vụ khi bài bị báo cáo.', [
+      criterion(2, 'Truy cập', 'Khi Khoảnh khắc được bật, đăng nhập rồi chọn “Chia sẻ khoảnh khắc”.', ['khoảnh khắc|bản tin', 'đăng nhập', 'chia sẻ|soạn|đăng bài']),
+      criterion(3, 'Nội dung', 'Soạn chữ và có thể gắn ảnh, địa điểm hoặc lộ trình, rồi gửi dữ liệu bài tới máy chủ.', ['ảnh|hình ảnh', 'địa điểm|lộ trình', 'gửi|đăng|máy chủ']),
+      criterion(3, 'Trạng thái hiển thị', 'Máy chủ kiểm tra điều kiện và trả visible hoặc pending. Bài pending chờ quản trị viên duyệt.', ['visible|hiển thị|đã đăng|công khai', 'pending|chờ duyệt', 'quản trị viên|kiểm duyệt|máy chủ']),
+      criterion(2, 'Xử lý báo cáo', 'Người dùng đăng nhập có thể báo cáo bài. Quản trị viên xem xét báo cáo và xử lý trạng thái hiển thị.', ['báo cáo|report', 'quản trị viên|admin', 'xem xét|xử lý|kiểm duyệt'])
+    ]),
+  essay('offline-guest', 10, 'Khách và ngoại tuyến',
+    'Bạn đã tải lớp nền và vừa mất kết nối API. Giải thích những gì vẫn xem được, tính năng nào phụ thuộc máy chủ, và sự khác nhau giữa chế độ Khách với ngoại tuyến.', [
+      criterion(2, 'Chế độ Khách', 'Khách là phiên chưa đăng nhập. Khi có kết nối, khách có thể tra cứu dữ liệu công khai qua API.', ['khách', 'chưa đăng nhập|không đăng nhập', 'công khai|tra cứu|api']),
+      criterion(3, 'Bản đồ nền cục bộ', 'MapWinGIS đọc lớp đã tải cục bộ nên vẫn có thể hiển thị bản đồ nền khi mất kết nối.', ['mapwingis|máy khách', 'cục bộ|đã tải|lưu trên máy', 'bản đồ nền|lớp nền']),
+      criterion(3, 'Phụ thuộc máy chủ', 'Tính đường, đăng nhập và ghi dữ liệu cá nhân phụ thuộc máy chủ API.', ['tính đường|tìm đường|định tuyến', 'đăng nhập|dữ liệu cá nhân|yêu thích', 'api|máy chủ|kết nối']),
+      criterion(2, 'Kiểm tra tình trạng', 'Thử tra cứu dữ liệu trực tuyến và xem thông báo kết nối để kiểm tra hoạt động máy chủ, bên cạnh việc xem lớp nền.', ['tra cứu|thử yêu cầu|gọi api', 'trực tuyến|kết nối', 'thông báo|kiểm tra|phản hồi'])
+    ]),
+  essay('distance-thresholds', 21, 'Hai mốc khoảng cách tới mạng',
+    'Một điểm du lịch cách đường gần nhất 170 m, còn điểm xuất phát ghim trên bản đồ cách mạng 1.600 m. Hãy diễn giải cách xử lý hai trường hợp theo tài liệu và mã RoutePlanService.', [
+      criterion(3, 'Địa điểm có sẵn', 'poi_snap lưu khoảng cách địa điểm tới đường. 170 m vượt mốc 150 m nên được đánh dấu xa_duong.', ['poi snap|xa duong|xa đường', '170', '150']),
+      criterion(3, 'Điểm đầu tự do', 'Điểm đầu ghim tự do ở 1.600 m vượt giới hạn 1.500 m, API từ chối yêu cầu.', ['ghim|điểm đầu tự do|điểm xuất phát tự do', '1500|1 500', 'từ chối|422|chọn gần']),
+      criterion(2, 'Thao tác sửa đầu vào', 'Người dùng ghim lại gần đường thuộc mạng hoặc chọn một POI làm điểm bắt đầu.', ['ghim lại|chọn lại|chọn một poi|gợi ý điểm bắt đầu', 'gần đường|mạng đường|poi', 'bắt đầu|xuất phát|điểm đầu']),
+      criterion(2, 'Giải thích hai phép đo', 'Cả hai ngưỡng tính theo mét trong hệ tọa độ làm việc. Mốc đánh dấu POI và giới hạn từ chối điểm tự do có mục đích khác nhau.', ['mét|3405', 'đánh dấu|cảnh báo|xa duong', 'từ chối|giới hạn'])
+    ]),
+  essay('attribute-and-location', 0, 'Thuộc tính, vị trí và quan hệ',
+    'Thiết kế ở mức khái niệm để trả lời “Những di tích nào trong phường đang xem có giờ mở cửa đã cập nhật?”. Nêu bảng, kiểu hình học, các điều kiện và thông tin trả về.', [
+      criterion(2, 'Dữ liệu thuộc tính', 'Bảng poi lưu tên, nhóm di tích, giờ mở cửa và mã nhận diện của địa điểm.', ['poi|bảng địa điểm', 'di tích|nhóm', 'giờ mở cửa|giờ mở']),
+      criterion(3, 'Hình học và hệ', 'Dùng Point cho vị trí POI, MultiPolygon cho phường và thống nhất hệ tọa độ 3405.', ['point|điểm', 'multipolygon|vùng|ranh giới', '3405|cùng hệ|cùng srid']),
+      criterion(3, 'Hai nhóm điều kiện', 'Lọc nhóm di tích và giờ mở cửa đã có, rồi xét ST_Covers giữa vùng phường và điểm.', ['di tích|heritage', 'giờ mở|gio mo|khác null|is not null', 'st covers|st within|chứa|bao phủ']),
+      criterion(2, 'Kết quả cho người dùng', 'Trả tên và giờ mở cửa, kèm mã hoặc vị trí để mở thẻ và định vị trên bản đồ.', ['tên', 'giờ mở cửa|giờ mở', 'mã|vị trí|bản đồ'])
+    ])
+];
+
+
+// essay-grading.js
+const essayLimit = 6000;
+const essayScoreFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
+
+function normalEssayText(text) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd')
+    .replace(/c#/g, 'c sharp').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function containsCue(text, phrase) {
+  const cue = ' ' + normalEssayText(phrase) + ' ';
+  let index = text.indexOf(cue);
+  while (index >= 0) {
+    const before = text.slice(Math.max(0, index - 38), index).trimEnd();
+    const explicitlyNegated = /(?:^| )(?:khong phai|chang phai|sai khi noi|khong dung khi noi)$/.test(before);
+    if (!explicitlyNegated) return true;
+    index = text.indexOf(cue, index + 1);
+  }
+  return false;
+}
+
+function matchCriterion(item, clauses) {
+  if (item.mistakes.some(mistake => clauses.some(clause => containsCue(clause, mistake)))) {
+    return { level: 0, conflict: true };
+  }
+  // Close matches matter more than isolated terms in unrelated parts of a response.
+  const strength = Math.max(0, ...clauses.map(clause =>
+    item.cues.filter(group => group.some(cue => containsCue(clause, cue))).length
+  ));
+  if (strength === item.cues.length) return { level: 1, conflict: false };
+  return { level: strength >= 2 ? .5 : 0, conflict: false };
+}
+
+function gradeEssay(question, response) {
+  const body = response.slice(0, essayLimit);
+  const parts = body.split(/[!?;\n]+|\.(?=\s|$)/).map(normalEssayText).filter(Boolean);
+  const adjacent = parts.slice(1).map((part, i) => parts[i] + ' ' + part);
+  // A formatted SQL answer often expresses a single idea across several lines.
+  const sqlStatements = body.split(';').filter(part => /\bselect\b/i.test(part) && /\bfrom\b/i.test(part))
+    .map(normalEssayText);
+  const clauses = [...parts, ...adjacent, ...sqlStatements].map(part => ' ' + part + ' ');
+  const items = question.rubric.map(item => matchCriterion(item, clauses));
+  const score = items.reduce((total, item, i) => total + item.level * question.rubric[i].points, 0);
+  return { items, score };
+}
+
+function freshEssayRecord() {
+  return { response: '', graded: false, overrides: [] };
+}
+
+function readEssayRecords(stored) {
+  const result = {};
+  if (!stored || typeof stored !== 'object') return result;
+  for (const question of essayQuestions) {
+    const record = stored[question.id];
+    if (typeof record?.response !== 'string') continue;
+    const response = record.response.slice(0, essayLimit);
+    result[question.id] = {
+      response,
+      graded: record.graded === true && Boolean(response.trim()),
+      overrides: question.rubric.map((_, i) => {
+        const value = Array.isArray(record.overrides) ? record.overrides[i] : null;
+        return [0, .5, 1].includes(value) ? value : null;
+      })
+    };
+  }
+  return result;
+}
+
+
+// essay.js
+const essayState = { area: 'all', id: null };
+
+function enterEssay(topic) {
+  essayState.area = topic === null ? 'all' : String(topic);
+  essayState.id = progress.lastEssay;
+}
+
+function matchingEssays() {
+  return essayQuestions.filter(question => inArea(question.i, essayState.area));
+}
+
+function activeEssay(questions) {
+  const selected = questions.find(question => question.id === essayState.id);
+  const next = selected ?? questions.find(question => !progress.essays[question.id]?.graded) ?? questions[0];
+  essayState.id = next?.id ?? null;
+  return next;
+}
+
+function writtenEditor(record) {
+  return '<div class="essay-editor"><label for="essay-answer">Bài làm của bạn</label>'
+    + '<textarea id="essay-answer" rows="8" maxlength="' + essayLimit + '" aria-describedby="essay-help"'
+    + ' placeholder="Viết câu trả lời bằng lời của bạn. Có thể xuống dòng theo từng ý."></textarea>'
+    + '<p class="essay-help muted" id="essay-help">Viết thành câu, nêu khái niệm và giải thích cách vận dụng.</p>'
+    + '<div class="row essay-editor-actions"><button class="button primary" id="essay-grade"'
+    + (record.response.trim() ? '' : ' disabled') + '>Chấm bài theo thang 10</button>'
+    + '<small class="muted" id="essay-length">' + record.response.length + '/' + essayLimit + ' ký tự</small></div>'
+    + '<div id="essay-feedback"></div></div>';
+}
+
+function criterionLabel(result) {
+  if (result.conflict) return 'Có ý cần sửa';
+  if (result.level === 1) return 'Đủ dấu hiệu của ý';
+  if (result.level === .5) return 'Nhận diện một phần';
+  return 'Chưa nhận diện ý';
+}
+
+function selfScore(question, levels, overrides) {
+  return question.rubric.reduce((sum, item, i) => sum + item.points * (overrides[i] ?? levels[i].level), 0);
+}
+
+function essayFeedback(question, record, allowSelfCheck = false) {
+  const result = gradeEssay(question, record.response);
+  const criteria = result.items.map((item, i) => {
+    const rubric = question.rubric[i];
+    return '<li class="rubric-item"><div class="rubric-heading"><b>' + escapeText(rubric.label) + '</b>'
+      + '<span>' + essayScoreFormat.format(rubric.points * item.level) + '/' + rubric.points + '</span></div>'
+      + '<p class="rubric-status" data-level="' + item.level + '">' + criterionLabel(item) + '</p>'
+      + '<p>' + escapeText(rubric.model) + '</p></li>';
+  }).join('');
+  const selfCheck = allowSelfCheck ? '<details class="answer self-check" id="self-check"><summary>Tự đối chiếu lại điểm</summary>'
+    + '<p>Chọn mức đạt theo lời giải. Điểm tự chấm hiển thị riêng.</p><div class="self-grid">'
+    + question.rubric.map((item, i) => '<label>' + escapeText(item.label) + '<select data-self="' + i + '">'
+      + option('auto', 'Dùng điểm gợi ý', record.overrides[i] ?? 'auto')
+      + option(1, 'Đủ ý · ' + item.points + ' điểm', record.overrides[i])
+      + option(.5, 'Một phần · ' + essayScoreFormat.format(item.points / 2) + ' điểm', record.overrides[i])
+      + option(0, 'Thiếu ý · 0 điểm', record.overrides[i]) + '</select></label>').join('')
+    + '</div><b id="self-score" role="status">Điểm tự chấm '
+    + essayScoreFormat.format(selfScore(question, result.items, record.overrides)) + '/10</b></details>' : '';
+  return '<section class="essay-result" aria-labelledby="essay-feedback-heading"><div class="essay-scoreline">'
+    + '<div><h3 tabindex="-1" id="essay-feedback-heading">Điểm tham khảo</h3>'
+    + '<p>Chấm theo các ý nhận diện được trong bài viết.</p></div><strong>'
+    + essayScoreFormat.format(result.score) + '<span>/10</span></strong></div>'
+    + '<ul class="rubric-list">' + criteria + '</ul><details class="answer"><summary>Bài trả lời mẫu</summary>'
+    + '<p>' + question.rubric.map(item => escapeText(item.model)).join(' ') + '</p></details>'
+    + selfCheck + '</section>';
+}
+
+function bindWrittenEditor(question, record, onChange, { allowSelfCheck = false, onGradeChange = () => {} } = {}) {
+  const textarea = document.getElementById('essay-answer');
+  const gradeButton = document.getElementById('essay-grade');
+  const feedback = document.getElementById('essay-feedback');
+  textarea.value = record.response;
+
+  function displayFeedback() {
+    feedback.innerHTML = record.graded ? essayFeedback(question, record, allowSelfCheck) : '';
+    if (!record.graded || !allowSelfCheck) return;
+    const levels = gradeEssay(question, record.response).items;
+    for (const select of feedback.querySelectorAll('[data-self]')) {
+      select.addEventListener('change', () => {
+        const i = Number(select.dataset.self);
+        record.overrides[i] = select.value === 'auto' ? null : Number(select.value);
+        document.getElementById('self-score').textContent =
+          'Điểm tự chấm ' + essayScoreFormat.format(selfScore(question, levels, record.overrides)) + '/10';
+        onChange();
+      });
+    }
+  }
+
+  textarea.addEventListener('input', () => {
+    record.response = textarea.value;
+    if (record.graded) {
+      record.graded = false;
+      record.overrides = [];
+      displayFeedback();
+      onGradeChange();
+    }
+    gradeButton.disabled = !record.response.trim();
+    document.getElementById('essay-length').textContent = record.response.length + '/' + essayLimit + ' ký tự';
+    onChange();
+  });
+  gradeButton.addEventListener('click', () => {
+    if (!record.response.trim()) return;
+    record.graded = true;
+    onChange();
+    displayFeedback();
+    onGradeChange();
+    focusControl('essay-feedback-heading');
+  });
+  displayFeedback();
+}
+
+function essayPage() {
+  const questions = matchingEssays();
+  const question = activeEssay(questions);
+  const record = question ? progress.essays[question.id] ?? freshEssayRecord() : null;
+  const top = '<div class="practice-shell"><h1>Luyện tự luận</h1>'
+    + '<p class="lead">Chọn đề, viết bài và xem điểm từng ý. Bài làm lưu trên trình duyệt đang dùng.</p>'
+    + '<div class="setup-grid essay-setup"><label>Phạm vi<select id="essay-area">'
+    + studyAreas(essayState.area) + '</select></label>';
+  if (!question) return top + '</div><p class="panel">Chọn phạm vi khác để luyện tự luận.</p></div>';
+  const titles = questions.map(item => {
+    const notation = progress.essays[item.id]?.graded ? ' · Đã chấm' : '';
+    return option(item.id, item.title + notation, question.id);
+  });
+  return top + '<label>Đề tự luận<select id="essay-question">' + titles.join('') + '</select></label></div>'
+    + '<section class="panel practice-card"><div class="question-meta">'
+    + '<a class="topic-pill" href="#lesson/' + question.i + '">' + escapeText(topics[question.i].title) + '</a>'
+    + '<span>' + questions.length + ' đề trong phạm vi</span></div>'
+    + '<h2 id="essay-prompt" tabindex="-1">' + escapeText(question.prompt) + '</h2>'
+    + writtenEditor(record) + '</section><div class="row practice-footer">'
+    + '<button class="button outline" id="essay-draw"' + (questions.length < 2 ? ' disabled' : '') + '>Bốc đề khác</button>'
+    + '<a class="button soft" href="#review">Tổng ôn</a></div></div>';
+}
+
+function bindEssay() {
+  action('essay-area', event => {
+    essayState.area = event.target.value;
+    render();
+    focusControl('essay-area');
+  }, 'change');
+  action('essay-question', event => {
+    essayState.id = event.target.value;
+    progress.lastEssay = essayState.id;
+    saveProgress();
+    render();
+    focusControl('essay-question');
+  }, 'change');
+  const questions = matchingEssays();
+  const question = activeEssay(questions);
+  if (!question) return;
+
+  const record = progress.essays[question.id] ?? freshEssayRecord();
+  bindWrittenEditor(question, record, () => {
+    progress.essays[question.id] = record;
+    progress.lastEssay = question.id;
+    saveProgress();
+  }, { allowSelfCheck: true });
+  action('essay-draw', () => {
+    const alternatives = questions.filter(other => other.id !== question.id);
+    essayState.id = alternatives[Math.floor(Math.random() * alternatives.length)].id;
+    progress.lastEssay = essayState.id;
+    saveProgress();
+    render();
+    focusControl('essay-prompt');
+  });
+}
+
+
 // review.js
+const reviewKinds = {
+  mixed: { label: 'Trắc nghiệm và vấn đáp', types: ['mc', 'oral'] },
+  complete: { label: 'Kết hợp ba dạng', types: ['mc', 'oral', 'essay'] },
+  mc: { label: 'Chỉ trắc nghiệm', types: ['mc'] },
+  oral: { label: 'Chỉ vấn đáp', types: ['oral'] },
+  essay: { label: 'Chỉ tự luận', types: ['essay'] }
+};
+const reviewLabels = { mc: 'Trắc nghiệm', oral: 'Vấn đáp', essay: 'Tự luận' };
+
 let reviewOrigin;
 let reviewSettings;
 let attempt = null;
@@ -1571,10 +2537,8 @@ function shuffled(items) {
 
 function reviewPool() {
   const { area, kind } = reviewSettings;
-  const questions = [];
-  if (kind !== 'oral') questions.push(...multipleChoiceQuestions);
-  if (kind !== 'mc') questions.push(...oralQuestions);
-  return questions.filter(question => inArea(question.i, area));
+  const banks = { mc: multipleChoiceQuestions, oral: oralQuestions, essay: essayQuestions };
+  return reviewKinds[kind].types.flatMap(type => banks[type]).filter(question => inArea(question.i, area));
 }
 
 function reviewCount(pool) {
@@ -1589,7 +2553,8 @@ function startAttempt(questions) {
       options: question.type === 'mc' ? shuffled([1, 2, 3]) : [],
       selected: null,
       revealed: false,
-      mastered: null
+      mastered: null,
+      written: question.type === 'essay' ? freshEssayRecord() : null
     }))
   };
   render();
@@ -1600,23 +2565,22 @@ function drawAttempt() {
   const pool = reviewPool();
   const draw = shuffled(pool);
   const count = reviewCount(pool);
-  let questions = draw.slice(0, count);
-  if (reviewSettings.kind === 'mixed' && questions.length > 1) {
-    const first = questions[0].type;
-    if (questions.every(question => question.type === first)) {
-      const different = draw.find(question => question.type !== first);
-      if (different) questions = shuffled([...questions.slice(0, -1), different]);
-    }
-  }
-  startAttempt(questions);
+  const types = reviewKinds[reviewSettings.kind].types;
+  // A mixed draw includes at least one question of each available format.
+  const required = types.length > 1
+    ? types.map(type => draw.find(question => question.type === type)).filter(Boolean).slice(0, count)
+    : [];
+  const remaining = draw.filter(question => !required.includes(question)).slice(0, count - required.length);
+  startAttempt(shuffled([...required, ...remaining]));
 }
 
 function reviewSetup() {
   const { area, kind, size } = reviewSettings;
   return '<section class="panel review-setup"><h2>Tạo lượt ôn</h2>'
     + '<div class="setup-grid"><label>Phạm vi<select id="area">' + studyAreas(area) + '</select></label>'
-    + '<label>Hình thức<select id="kind">' + option('mixed', 'Trắc nghiệm và vấn đáp', kind)
-    + option('mc', 'Chỉ trắc nghiệm', kind) + option('oral', 'Chỉ vấn đáp', kind) + '</select></label>'
+    + '<label>Hình thức<select id="kind">'
+    + Object.entries(reviewKinds).map(([id, type]) => option(id, type.label, kind)).join('')
+    + '</select></label>'
     + '<label>Số câu tối đa<select id="size">'
     + ['5', '10', '15', '25', 'all'].map(value => option(value, value === 'all' ? 'Toàn bộ' : value, size)).join('')
     + '</select></label></div><p class="muted" id="review-count" role="status">' + reviewCount(reviewPool())
@@ -1624,28 +2588,50 @@ function reviewSetup() {
 }
 
 function hasAnswered(question) {
+  if (question.type === 'essay') return question.written.graded;
   return question.type === 'mc' ? question.selected !== null : question.mastered !== null;
 }
 
 function needsReview(question) {
+  if (question.type === 'essay') return gradeEssay(question, question.written.response).score < 10;
   return question.type === 'mc' ? question.selected !== 1 : !question.mastered;
+}
+
+function questionPrompt(question) {
+  return question.type === 'essay' ? question.prompt : question.v[0];
+}
+
+function reviewMissedQuestion(question) {
+  const lesson = '<a href="#lesson/' + question.i + '">Học lại ' + escapeText(topics[question.i].title) + '</a>';
+  const heading = '<details class="answer"><summary>' + escapeText(questionPrompt(question)) + '</summary>';
+  if (question.type === 'essay') {
+    const result = gradeEssay(question, question.written.response);
+    const missed = question.rubric.filter((_, i) => result.items[i].level < 1);
+    return heading + '<p><b>Điểm tham khảo ' + essayScoreFormat.format(result.score)
+      + '/10</b></p><ul>' + missed.map(item => '<li><b>' + escapeText(item.label)
+        + '</b> · ' + escapeText(item.model) + '</li>').join('') + '</ul>' + lesson + '</details>';
+  }
+  return heading + '<p>' + (question.type === 'mc' ? '<strong>Đáp án đúng. </strong>' : '')
+    + escapeText(question.v[1]) + '</p>' + (question.type === 'mc' ? '<p>' + escapeText(question.v[4]) + '</p>' : '')
+    + lesson + '</details>';
 }
 
 function reviewResult() {
   const multipleChoice = attempt.deck.filter(q => q.type === 'mc');
   const oral = attempt.deck.filter(q => q.type === 'oral');
+  const written = attempt.deck.filter(q => q.type === 'essay');
+  const average = written.length
+    ? written.reduce((sum, q) => sum + gradeEssay(q, q.written.response).score, 0) / written.length
+    : 0;
   const missed = attempt.deck.filter(needsReview);
   return '<section class="panel"><h2 id="review-result" tabindex="-1">Kết quả lượt ôn</h2>'
     + '<dl class="result-stats">'
     + (multipleChoice.length ? '<div><dt>Trắc nghiệm đúng</dt><dd>' + multipleChoice.filter(q => !needsReview(q)).length
       + '/' + multipleChoice.length + '</dd></div>' : '')
     + (oral.length ? '<div><dt>Vấn đáp tự đánh giá đã nắm</dt><dd>' + oral.filter(q => !needsReview(q)).length + '/' + oral.length + '</dd></div>' : '')
+    + (written.length ? '<div><dt>Điểm tự luận trung bình</dt><dd>' + essayScoreFormat.format(average) + '/10</dd></div>' : '')
     + '<div><dt>Câu cần ôn lại</dt><dd>' + missed.length + '</dd></div></dl>'
-    + (missed.length ? '<h3>Các câu cần xem lại</h3>' + missed.map(question =>
-      '<details class="answer"><summary>' + escapeText(question.v[0]) + '</summary><p>'
-      + (question.type === 'mc' ? '<strong>Đáp án đúng. </strong>' : '') + escapeText(question.v[1])
-      + '</p>' + (question.type === 'mc' ? '<p>' + escapeText(question.v[4]) + '</p>' : '')
-      + '<a href="#lesson/' + question.i + '">Học lại ' + escapeText(topics[question.i].title) + '</a></details>').join('')
+    + (missed.length ? '<h3>Các câu cần xem lại</h3>' + missed.map(reviewMissedQuestion).join('')
       : '<p>Bạn đã hoàn thành tốt tất cả câu trong lượt này.</p>')
     + '<div class="row result-actions">'
     + (missed.length ? '<button class="button primary" id="retry-missed">Luyện lại các câu cần ôn</button>' : '')
@@ -1697,13 +2683,15 @@ function reviewPage() {
   const { deck, position } = attempt;
   if (position === deck.length) return title + reviewResult() + '</div>';
   const question = deck[position];
+  const questionBody = question.type === 'essay' ? writtenEditor(question.written)
+    : question.type === 'mc' ? multipleChoiceBody(question) : oralReviewBody(question);
   return title + '<section class="panel practice-card"><div class="question-meta">'
     + '<a class="topic-pill" href="#lesson/' + question.i + '">' + escapeText(topics[question.i].title)
-    + '</a><span>' + (question.type === 'mc' ? 'Trắc nghiệm' : 'Vấn đáp') + ' · Câu '
+    + '</a><span>' + reviewLabels[question.type] + ' · Câu '
     + (position + 1) + ' / ' + deck.length + '</span></div>'
     + '<progress aria-label="Tiến độ lượt ôn" value="' + position + '" max="' + deck.length + '"></progress>'
-    + '<h2 id="review-question" tabindex="-1">' + escapeText(question.v[0]) + '</h2>'
-    + (question.type === 'mc' ? multipleChoiceBody(question) : oralReviewBody(question))
+    + '<h2 id="review-question" tabindex="-1">' + escapeText(questionPrompt(question)) + '</h2>'
+    + questionBody
     + '</section><div class="practice-footer row"><button class="button primary" id="advance"'
     + (hasAnswered(question) ? '' : ' disabled') + '>' + (position + 1 === deck.length ? 'Xem kết quả' : 'Câu tiếp theo')
     + '</button><button class="button outline" id="restart">Chọn lượt khác</button></div></div>';
@@ -1725,6 +2713,13 @@ function bindReview() {
   action('retry-missed', () => startAttempt(shuffled(attempt.deck.filter(needsReview))));
   if (!attempt || attempt.position === attempt.deck.length) return;
   const question = attempt.deck[attempt.position];
+  if (question.type === 'essay') {
+    bindWrittenEditor(question, question.written, () => {}, {
+      onGradeChange: () => {
+        document.getElementById('advance').disabled = !hasAnswered(question);
+      }
+    });
+  }
   for (const button of main.querySelectorAll('[data-choice]')) {
     button.addEventListener('click', () => {
       if (question.selected !== null) return;
@@ -1783,7 +2778,7 @@ const flashcards = orderedTopics.flatMap(i => [
 ]);
 
 function loadProgress() {
-  const initial = { done: [], known: [], drafts: {} };
+  const initial = { done: [], known: [], drafts: {}, essays: {}, lastEssay: null };
   try {
     const stored = JSON.parse(localStorage.getItem('hueAtlas') || '{}');
     if (Array.isArray(stored.done)) initial.done = [...new Set(stored.done.filter(id => orderedTopics.includes(id)))];
@@ -1792,6 +2787,8 @@ function loadProgress() {
       initial.known = [...new Set(stored.known.filter(id => ids.has(id)))];
     }
     if (stored.drafts && typeof stored.drafts === 'object') initial.drafts = stored.drafts;
+    initial.essays = readEssayRecords(stored.essays);
+    if (essayQuestions.some(question => question.id === stored.lastEssay)) initial.lastEssay = stored.lastEssay;
   } catch {}
   return initial;
 }
@@ -1821,6 +2818,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
 const navItems = [
   ['home', 'book', 'Chủ đề'],
   ['oral', 'mic', 'Vấn đáp'],
+  ['essay', 'layers', 'Tự luận'],
   ['flash', 'cards', 'Thẻ gợi nhớ'],
   ['review', 'network', 'Tổng ôn']
 ];
@@ -1901,12 +2899,14 @@ function homePage() {
     + '<progress aria-label="Chủ đề đã học" value="' + completed + '" max="' + topics.length + '"></progress>'
     + '<dl class="hero-stats"><div><dt>Trắc nghiệm</dt><dd>' + multipleChoiceQuestions.length + '</dd></div>'
     + '<div><dt>Vấn đáp</dt><dd>' + oralQuestions.length + '</dd></div>'
+    + '<div><dt>Đề tự luận</dt><dd>' + essayQuestions.length + '</dd></div>'
     + '<div><dt>Thẻ đã thuộc</dt><dd>' + progress.known.length + '/' + flashcards.length + '</dd></div></dl></div>';
   return '<section class="hero"><div><h1>Ôn thi CSDL không gian</h1>'
     + '<p>Lý thuyết học phần và thực hành đồ án Huế Travel.</p>'
     + '<div class="row"><a class="button primary" href="#lesson/' + next + '">' + icon('book')
     + (completed ? 'Tiếp tục học' : 'Bắt đầu học') + '</a>'
-    + '<a class="button outline" href="#review">' + icon('network') + 'Bốc câu tổng ôn</a></div></div>'
+    + '<a class="button outline" href="#essay">' + icon('layers') + 'Luyện tự luận</a>'
+    + '<a class="button outline" href="#review">' + icon('network') + 'Tổng ôn</a></div></div>'
     + progressMarkup + '</section>'
     + '<div class="catalog-controls"><label class="topic-search"><span>' + icon('globe') + '</span>'
     + '<input type="search" id="search" placeholder="Tìm chủ đề hoặc thuật ngữ" aria-label="Tìm chủ đề hoặc thuật ngữ"></label>'
@@ -1960,6 +2960,7 @@ function lessonPage(i) {
     + '<p class="lead">' + escapeText(detail.focus) + '</p>'
     + '<div class="lesson-actions row"><a class="button primary" href="#review/' + i + '">Làm trắc nghiệm</a>'
     + '<a class="button outline" href="#oral/' + i + '">Luyện vấn đáp</a>'
+    + '<a class="button outline" href="#essay/' + i + '">Viết tự luận</a>'
     + '<a class="button outline" href="#flash/' + i + '">Ôn bằng thẻ</a></div>'
     + '<section class="panel lesson-notes"><h2>Kiến thức cần nắm</h2>'
     + topic.notes.map(([heading, body]) => '<h3>' + escapeText(heading) + '</h3><p>' + escapeText(body) + '</p>').join('')
@@ -2084,15 +3085,18 @@ function sourcesPage() {
     ['PostGIS · Bài học nhập môn', 'https://postgis.net/workshops/postgis-intro/'],
     ['PostgreSQL 17 · Tài liệu', 'https://www.postgresql.org/docs/17/'],
     ['pgRouting · Tài liệu', 'https://docs.pgrouting.org/'],
-    ['Npgsql · Kết nối và truy vấn', 'https://www.npgsql.org/doc/basic-usage.html']
+    ['Npgsql · Kết nối và truy vấn', 'https://www.npgsql.org/doc/basic-usage.html'],
+    ['PostgreSQL 17 · Giao dịch', 'https://www.postgresql.org/docs/17/tutorial-transactions.html']
   ];
   return '<div class="practice-shell"><h1>Tài liệu tham chiếu</h1><section class="panel">'
     + '<h2>Đồ án Huế Travel</h2><p>Nội dung thực hành dựa trên báo cáo “Sử dụng cơ sở dữ liệu không gian và ứng dụng GIS hỗ trợ tra cứu thông tin điểm du lịch tại Huế”, mục 2.1–2.6, Chương 3 và Phụ lục A.</p>'
-    + '<p>Các tình huống trên web dùng để ôn vấn đáp. Chúng mô phỏng luồng thao tác của ứng dụng Windows.</p></section>'
-    + '<section class="panel"><h2>Lý thuyết và công nghệ</h2><p>Phạm vi lý thuyết bao quát các nội dung liên quan đến học phần. Các truy vấn SQL sử dụng bảng và dữ liệu minh họa.</p><ul>'
+    + '<p>Phần công nghệ, bảng dữ liệu và thao tác được đối chiếu với <a href="' + projectSource + 'README.md" target="_blank" rel="noopener noreferrer">mã nguồn Huế Travel tại '
+    + projectRevision.slice(0, 7) + '</a>.</p>'
+    + '<p>Các tình huống trên web mô phỏng luồng thao tác của ứng dụng Windows.</p></section>'
+    + '<section class="panel"><h2>Lý thuyết và công nghệ</h2><p>Phạm vi lý thuyết bao quát các nội dung liên quan đến học phần. Các ví dụ SQL ghi rõ tên bảng minh họa hoặc bảng lấy từ lược đồ Huế Travel.</p><ul>'
     + resources.map(([name, url]) => '<li><a href="' + url + '" target="_blank" rel="noopener noreferrer">'
       + escapeText(name) + '</a></li>').join('')
-    + '</ul></section><p class="muted">Trình duyệt này lưu chủ đề đã học, thẻ đã thuộc và câu trả lời nháp.</p></div>';
+    + '</ul></section><p class="muted">Trình duyệt này lưu chủ đề đã học, thẻ đã thuộc, bài viết tự luận và câu trả lời nháp.</p></div>';
 }
 
 function render() {
@@ -2112,6 +3116,10 @@ function render() {
         scenarioIndex = Number(event.target.value);
         document.getElementById('scenario-content').innerHTML = scenarioContent();
       }, 'change');
+      break;
+    case 'essay':
+      main.innerHTML = essayPage();
+      bindEssay();
       break;
     case 'review':
       main.innerHTML = reviewPage();
@@ -2142,9 +3150,10 @@ function render() {
 function navigate() {
   const [page, arg] = location.hash.slice(1).split('/');
   currentTopic = isTopic(arg) ? Number(arg) : null;
-  currentView = ['lesson', 'oral', 'flash', 'review', 'sources'].includes(page) ? page : 'home';
+  currentView = ['lesson', 'oral', 'essay', 'flash', 'review', 'sources'].includes(page) ? page : 'home';
   if (currentView === 'lesson' && currentTopic === null) currentView = 'home';
   if (currentView === 'review') enterReview(currentTopic);
+  if (currentView === 'essay') enterEssay(currentTopic);
   if (currentView === 'oral' || currentView === 'flash') {
     modeState.area = currentTopic === null ? 'all' : String(currentTopic);
     modeState.position = 0;
